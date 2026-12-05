@@ -1,0 +1,471 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green-dark: #073d32;
+    --green-deep: #052f28;
+    --green: #168b70;
+    --mint: #5cc5a8;
+    --mint-light: #b8e8dc;
+    --white: #f8fffc;
+    --text: #f5fffb;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 34px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 12% 15%, rgba(111, 211, 181, .18) 0 45px, transparent 46px),
+        radial-gradient(circle at 88% 82%, rgba(111, 211, 181, .17) 0 85px, transparent 86px),
+        radial-gradient(circle at 72% 8%, rgba(111, 211, 181, .10) 0 130px, transparent 131px),
+        linear-gradient(135deg, #0d5546, #052f29 65%, #073d32);
+
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border: 1px solid rgba(151, 229, 207, .13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body::before {
+    width: 430px;
+    height: 430px;
+    left: -230px;
+    bottom: -250px;
+}
+
+body::after {
+    width: 320px;
+    height: 320px;
+    right: -170px;
+    top: -170px;
+}
+
+.card {
+    width: min(1220px, 100%);
+    min-height: 670px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(174, 238, 220, .25);
+    border-radius: 28px;
+    overflow: hidden;
+    background: rgba(4, 48, 40, .76);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .27);
+}
+
+/* BAGIAN KIRI */
+
+.art-panel {
+    position: relative;
+    min-height: 670px;
+    padding: 42px 44px 30px;
+    color: #0b5142;
+    background: var(--white);
+    border-radius: 28px 42% 42% 28px / 28px 50% 50% 28px;
+    overflow: hidden;
+}
+
+.art-panel::before {
+    content: "";
+    position: absolute;
+    width: 510px;
+    height: 510px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -48%);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle, rgba(7, 75, 60, .13) 0 39%, transparent 40%),
+        radial-gradient(circle, rgba(104, 194, 169, .32) 0 63%, transparent 64%);
+}
+
+/* LOGO IPB */
+
+.brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #123b79;
+}
+
+.brand-mark {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #17458b;
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.brand-name {
+    font-size: 23px;
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.brand-sub {
+    margin-top: 5px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+}
+
+/* ILUSTRASI TOPENG HACKER */
+
+.mask-wrap {
+    position: absolute;
+    z-index: 2;
+    width: min(430px, 74%);
+    left: 50%;
+    top: 51%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 23px 18px rgba(0, 54, 43, .22));
+}
+
+.mask-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* DEKORASI */
+
+.decor {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #eafff8;
+    background: #075342;
+    box-shadow: 0 12px 28px rgba(0, 61, 47, .15);
+    font-weight: 700;
+}
+
+.decor.code {
+    width: 86px;
+    height: 86px;
+    left: 10%;
+    bottom: 27%;
+    font-size: 31px;
+}
+
+.dot {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    background: rgba(78, 169, 145, .22);
+}
+
+.dot.one {
+    width: 90px;
+    height: 90px;
+    left: 12%;
+    top: 29%;
+}
+
+.dot.two {
+    width: 55px;
+    height: 55px;
+    right: 12%;
+    bottom: 26%;
+}
+
+.dot.three {
+    width: 24px;
+    height: 24px;
+    right: 26%;
+    top: 19%;
+}
+
+.art-footer {
+    position: absolute;
+    z-index: 2;
+    left: 44px;
+    bottom: 27px;
+    color: #235749;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* BAGIAN KANAN */
+
+.form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 66px 48px 45px;
+    position: relative;
+    z-index: 3;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 430px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(34px, 4vw, 48px);
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    margin: 0 0 34px;
+    color: #b9d5cc;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* FORM INPUT */
+
+.field {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid rgba(117, 201, 176, .42);
+    border-radius: 14px;
+    outline: none;
+    padding: 14px 16px;
+    color: #effff9;
+    background: rgba(0, 25, 21, .48);
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+textarea {
+    min-height: 112px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8da9a0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(92, 197, 168, .14);
+}
+
+select option {
+    color: #123d32;
+    background: white;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.hint {
+    margin: -8px 0 18px;
+    color: #9bbdb1;
+    font-size: 12px;
+}
+
+/* TOMBOL */
+
+.submit-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 20px;
+    color: #073d32;
+    background: linear-gradient(100deg, #62d2b2, #3eaa8d);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(35, 174, 137, .19);
+    transition: transform .2s, filter .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+/* PESAN ERROR DAN HASIL */
+
+.message {
+    margin: 0 0 20px;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #ffe7e7;
+    background: rgba(176, 49, 62, .22);
+    border: 1px solid rgba(255, 130, 140, .35);
+}
+
+.success {
+    color: #eafff6;
+    background: rgba(43, 155, 117, .20);
+    border: 1px solid rgba(112, 224, 181, .35);
+}
+
+.result-text {
+    display: block;
+    margin-top: 7px;
+    color: #8ce2c6;
+    font-weight: 700;
+    white-space: pre-wrap;
+}
+
+.result-download {
+    display: inline-block;
+    margin-top: 9px;
+    color: #8ce2c6;
+}
+
+/* FOOTER */
+
+.bottom-links {
+    margin-top: 25px;
+    text-align: center;
+    color: #d6e8e1;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.bottom-links a {
+    color: #71d5b4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.bottom-links .small {
+    margin-top: 17px;
+    color: #8eafa3;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    body {
+        padding: 20px;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+    }
+
+    .art-panel {
+        min-height: 390px;
+        border-radius: 25px 25px 42% 42% / 25px 25px 17% 17%;
+    }
+
+    .art-panel::before {
+        width: 340px;
+        height: 340px;
+        top: 58%;
+    }
+
+    .brand-mark {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .mask-wrap {
+        width: min(260px, 54%);
+        top: 58%;
+    }
+
+    .decor.code {
+        width: 60px;
+        height: 60px;
+        left: 12%;
+        bottom: 20%;
+        font-size: 22px;
+    }
+
+    .art-footer {
+        left: 25px;
+        bottom: 15px;
+        font-size: 10px;
+    }
+
+    .form-panel {
+        padding: 30px 28px 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .art-panel {
+        min-height: 310px;
+        padding: 25px;
+    }
+
+    .mask-wrap {
+        width: 210px;
+        top: 58%;
+    }
+
+    .decor.code {
+        left: 7%;
+        bottom: 19%;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-panel {
+        padding: 27px 22px 30px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
