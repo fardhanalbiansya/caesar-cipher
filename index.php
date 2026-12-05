@@ -22,46 +22,53 @@ function e($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caesar Cipher | IPB University</title>
-
+    <title>Caesar Cipher | AdhanCode</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<body id="beranda">
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="index.php" aria-label="AdhanCode, beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <span>Adhan<span class="brand-light">Code</span></span>
+            </a>
 
-<body>
+            <nav class="main-nav" aria-label="Navigasi utama">
+                <a href="#alat">Alat</a>
+                <a href="#cara-kerja">Cara kerja</a>
+                <a href="#tentang">Tentang</a>
+            </nav>
 
-    <main class="card">
+            <a class="header-link" href="#alat">Mulai sekarang</a>
+        </header>
 
-        <!-- BAGIAN KIRI -->
-        <section class="art-panel">
-
-            <div class="brand">
-                <div class="brand-mark">IPB</div>
-
-                <div>
-                    <div class="brand-name">IPB University</div>
-                    <div class="brand-sub">INSTITUT PERTANIAN BOGOR</div>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> KRIPTOGRAFI KLASIK</p>
+                    <h1 id="hero-title">Enkripsi pesan dengan Caesar Cipher.</h1>
+                    <p class="hero-description">Geser huruf untuk menyamarkan pesan, lalu kembalikan ke teks semula dengan kunci yang sama.</p>
+                    <div class="hero-actions">
+                        <a class="button button-dark" href="#alat">Mulai proses</a>
+                        <a class="button button-quiet" href="#cara-kerja">Pelajari caranya</a>
+                    </div>
+                    <p class="hero-caption"><span class="caption-mark" aria-hidden="true">✓</span> Teks diproses langsung melalui formulir ini.</p>
                 </div>
-            </div>
 
-            <span class="dot one"></span>
-            <span class="dot two"></span>
-            <span class="dot three"></span>
-
-            <!-- IKON KODE -->
-            <div class="decor code" aria-hidden="true">
-                &lt;/&gt;
-            </div>
-
-            <!-- ILUSTRASI TOPENG HACKER -->
-            <div class="mask-wrap" role="img" aria-label="Ilustrasi topeng hacker">
-
-                <svg viewBox="0 0 440 500"
+                <div class="hero-art" role="img" aria-label="Ilustrasi topeng bertema keamanan pesan">
+                    <span class="art-label art-label-top">LETTER SHIFT</span>
+                    <div class="mask-art">
+                        <svg viewBox="0 0 440 500"
                      xmlns="http://www.w3.org/2000/svg">
 
                     <defs>
@@ -204,156 +211,112 @@ function e($value) {
                         stroke-linecap="round"/>
 
                 </svg>
-
-            </div>
-
-            <div class="art-footer">
-                © 2026 Institut Pertanian Bogor<br>
-                Praktikum Keamanan Perangkat Lunak
-            </div>
-
-        </section>
-
-
-        <!-- BAGIAN KANAN -->
-        <section class="form-panel">
-
-            <div class="form-content">
-
-                <h1>Caesar Cipher</h1>
-
-                <p class="subtitle">
-                    Enkripsi dan dekripsi pesan dengan metode kriptografi klasik.
-                </p>
-
-                <!-- PESAN ERROR -->
-                <?php if ($error !== ''): ?>
-
-                    <div class="message error">
-                        <?= e($error) ?>
                     </div>
+                    <span class="art-label art-label-bottom">CAESAR CIPHER</span>
+                </div>
+            </section>
 
-                <?php endif; ?>
+            <section class="capabilities" aria-label="Fitur Caesar Cipher">
+                <p>Proses pesan dengan langkah yang sederhana.</p>
+                <div class="capability-list">
+                    <span class="capability"><span class="capability-icon" aria-hidden="true">A–Z</span> Pergeseran huruf</span>
+                    <span class="capability"><span class="capability-icon" aria-hidden="true">↔</span> Enkripsi &amp; dekripsi</span>
+                    <span class="capability capability-text"><span class="capability-icon" aria-hidden="true">↓</span> Unduh hasil</span>
+                </div>
+            </section>
 
-
-                <!-- HASIL PROSES -->
-                <?php if ($hasResult): ?>
-
-                    <div class="message success">
-
-                        Proses berhasil. Hasil:
-
-                        <span class="result-text">
-                            <?= e($result) ?>
-                        </span>
-
-                        <a class="result-download"
-                           href="hasil.txt"
-                           download>
-                            Unduh hasil.txt
-                        </a>
-
-                    </div>
-
-                <?php endif; ?>
-
-
-                <!-- FORM CAESAR CIPHER -->
-                <form action="cipher-proses.php" method="post">
-
-                    <div class="field">
-
-                        <label for="teks">Teks</label>
-
-                        <textarea
-                            id="teks"
-                            name="teks"
-                            placeholder="Masukkan pesan yang ingin diproses..."
-                            required><?= e($oldText) ?></textarea>
-
-                    </div>
-
-
-                    <div class="field-row">
-
-                        <div class="field">
-
-                            <label for="kunci">Kunci (1–25)</label>
-
-                            <input
-                                type="number"
-                                id="kunci"
-                                name="kunci"
-                                min="1"
-                                max="25"
-                                step="1"
-                                placeholder="Contoh: 3"
-                                value="<?= e($oldKey) ?>"
-                                required>
-
-                        </div>
-
-
-                        <div class="field">
-
-                            <label for="aksi">Aksi</label>
-
-                            <select name="aksi" id="aksi" required>
-
-                                <option
-                                    value="enkripsi"
-                                    <?= $oldAction === 'enkripsi' ? 'selected' : '' ?>>
-                                    Enkripsi
-                                </option>
-
-                                <option
-                                    value="dekripsi"
-                                    <?= $oldAction === 'dekripsi' ? 'selected' : '' ?>>
-                                    Dekripsi
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <p class="hint">
-                        Huruf besar dan kecil dipertahankan.
-                        Spasi, angka, dan tanda baca tidak berubah.
-                    </p>
-
-
-                    <button class="submit-btn" type="submit">
-                        Proses Sekarang &nbsp; →
-                    </button>
-
-                </form>
-
-
-                <div class="bottom-links">
-
+            <section class="tools-section" id="alat" aria-labelledby="tools-title">
+                <div class="section-heading">
                     <div>
-                        Contoh:
-                        <strong>HELLO</strong>
-                        + kunci
-                        <strong>3</strong>
-                        =
-                        <strong>KHOOR</strong>
+                        <p class="eyebrow"><span class="eyebrow-dot"></span> RUANG KERJA</p>
+                        <h2 id="tools-title">Atur pesan yang ingin diproses.</h2>
                     </div>
-
-                    <div class="small">
-                        IPB University · Institut Pertanian Bogor
-                    </div>
-
+                    <p class="section-intro">Masukkan teks, tentukan kunci pergeseran, lalu pilih enkripsi atau dekripsi.</p>
                 </div>
 
-            </div>
+                <div class="tool-grid caesar-grid">
+                    <article class="tool-card caesar-card">
+                        <div class="tool-card-top">
+                            <span class="tool-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 7.5h14M5 12h9M5 16.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                    <path d="m16 10 3 2-3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="step-number">01 / CAESAR CIPHER</span>
+                        </div>
 
-        </section>
+                        <h3>Pesan Anda</h3>
+                        <p class="card-description">Huruf besar dan kecil tetap dipertahankan. Spasi, angka, serta tanda baca tidak berubah.</p>
 
-    </main>
+                        <?php if ($error !== ''): ?>
+                            <div class="cipher-feedback status-error" role="alert">
+                                <?= e($error) ?>
+                            </div>
+                        <?php endif; ?>
 
+                        <?php if ($hasResult): ?>
+                            <div class="cipher-feedback status-success" role="status">
+                                <strong>Proses berhasil.</strong>
+                                <span class="cipher-result"><?= e($result) ?></span>
+                                <a class="result-download" href="hasil.txt" download>Unduh hasil.txt <span aria-hidden="true">↓</span></a>
+                            </div>
+                        <?php endif; ?>
+
+                        <form action="cipher-proses.php" method="post" class="cipher-form">
+                            <div class="cipher-field">
+                                <label class="field-label" for="teks">Teks <span>INPUT</span></label>
+                                <textarea class="text-area" id="teks" name="teks" placeholder="Masukkan pesan yang ingin diproses..." required><?= e($oldText) ?></textarea>
+                                <p class="field-hint">Contoh: HELLO dengan kunci 3 menjadi KHOOR.</p>
+                            </div>
+
+                            <div class="cipher-fields">
+                                <div class="cipher-field">
+                                    <label class="field-label" for="kunci">Kunci <span>1–25</span></label>
+                                    <input class="cipher-control" type="number" id="kunci" name="kunci" min="1" max="25" step="1" placeholder="Contoh: 3" value="<?= e($oldKey) ?>" required>
+                                </div>
+
+                                <div class="cipher-field">
+                                    <label class="field-label" for="aksi">Aksi <span>MODE</span></label>
+                                    <select class="cipher-control" name="aksi" id="aksi" required>
+                                        <option value="enkripsi" <?= $oldAction === 'enkripsi' ? 'selected' : '' ?>>Enkripsi</option>
+                                        <option value="dekripsi" <?= $oldAction === 'dekripsi' ? 'selected' : '' ?>>Dekripsi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button class="button button-dark button-submit" type="submit">Proses pesan</button>
+                        </form>
+                    </article>
+                </div>
+            </section>
+
+            <section class="how-section" id="cara-kerja" aria-labelledby="how-title">
+                <div class="how-heading">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> CARA KERJA</p>
+                    <h2 id="how-title">Tiga langkah untuk mengolah pesan.</h2>
+                </div>
+                <div class="how-grid">
+                    <div class="how-step"><span>01</span><h3>Masukkan teks</h3><p>Tulis pesan yang ingin dienkripsi atau dekripsi.</p></div>
+                    <div class="how-step"><span>02</span><h3>Pilih kunci dan aksi</h3><p>Tentukan pergeseran 1–25, lalu pilih mode yang sesuai.</p></div>
+                    <div class="how-step"><span>03</span><h3>Proses dan unduh</h3><p>Lihat hasilnya di halaman ini dan unduh sebagai file TXT.</p></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer" id="tentang">
+            <a class="brand footer-brand" href="#beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <span>Adhan<span class="brand-light">Code</span></span>
+            </a>
+            <p>© 2026 AdhanCode · Caesar Cipher</p>
+            <a href="#beranda" class="back-top">Kembali ke atas</a>
+        </footer>
+    </div>
 </body>
 </html>
