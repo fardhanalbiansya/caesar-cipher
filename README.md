@@ -31,16 +31,16 @@ Caesar Cipher cocok untuk pembelajaran konsep kriptografi dasar. Metode ini tida
 2. Masukkan pesan pada kolom **Teks**.
 3. Masukkan kunci berupa bilangan bulat dari 1 sampai 25.
 4. Pilih **Enkripsi** untuk menggeser huruf maju atau **Dekripsi** untuk menggesernya kembali.
-5. Tekan **Proses pesan**. Hasilnya akan muncul pada halaman utama.
+5. Tekan **Proses pesan**. Hasilnya akan muncul di bawah formulir tanpa memuat ulang halaman.
 6. Pilih tombol **Unduh** yang menampilkan nama berkas, misalnya `h_k.txt`, untuk menyimpan hasil ke perangkat Anda.
 
 Jika ingin mengetahui langkahnya sebelum mencoba, pilih **Pelajari caranya** atau **Cara kerja** untuk membuka panel panduan.
 
 ## Apa yang Terjadi Saat Pesan Diproses?
 
-Website memeriksa bahwa pesan terisi, kunci berupa bilangan bulat dalam rentang 1–25, dan aksi yang dipilih valid. Huruf A–Z dan a–z kemudian digeser sesuai kunci; pergeseran akan kembali ke awal alfabet setelah mencapai Z. Karakter lain disalin tanpa perubahan.
+Saat Anda menekan **Proses pesan**, formulir mengirim data ke server di latar belakang tanpa memuat ulang halaman. Website memeriksa bahwa pesan terisi, kunci berupa bilangan bulat dalam rentang 1–25, dan aksi yang dipilih valid. Huruf A–Z dan a–z kemudian digeser sesuai kunci; pergeseran akan kembali ke awal alfabet setelah mencapai Z. Karakter lain disalin tanpa perubahan.
 
-Setelah berhasil, hasil ditampilkan kembali pada halaman utama dan disimpan di `hasil.txt` pada folder proyek. Berkas tersebut diperbarui setiap kali pesan berhasil diproses. Saat diunduh, nama berkas mengikuti pola `<teks>_<hasil>.txt`, misalnya `h_k.txt`. Spasi dalam teks dipertahankan, sedangkan karakter yang tidak sesuai untuk nama berkas dirapikan menjadi spasi. Jika masukan tidak valid atau penyimpanan gagal, website menampilkan pesan kesalahan agar Anda dapat memperbaikinya.
+Setelah berhasil, hasil langsung ditampilkan pada halaman dan disimpan di `hasil.txt` pada folder proyek. Berkas tersebut diperbarui setiap kali pesan berhasil diproses. Saat diunduh, nama berkas mengikuti pola `<teks>_<hasil>.txt`, misalnya `h_k.txt`. Spasi dalam teks dipertahankan, sedangkan karakter yang tidak sesuai untuk nama berkas dirapikan menjadi spasi. Jika masukan tidak valid atau penyimpanan gagal, pesan kesalahan muncul tanpa menghapus isian formulir.
 
 ## Informasi Proyek
 

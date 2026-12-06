@@ -368,6 +368,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     margin-top: 2px;
 }
 
+.cipher-form .button-submit:disabled,
+.cipher-form .button-submit:disabled:hover {
+    cursor: wait;
+    opacity: .72;
+    transform: none;
+}
+
 .cipher-feedback {
     margin: 0 0 22px;
     padding: 15px 16px;

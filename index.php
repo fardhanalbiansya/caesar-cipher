@@ -4,6 +4,7 @@ session_start();
 
 $error = $_SESSION['error'] ?? '';
 $result = $_SESSION['result'] ?? '';
+$downloadName = $_SESSION['download_name'] ?? '';
 $oldText = $_SESSION['old_text'] ?? '';
 $oldKey = $_SESSION['old_key'] ?? '';
 $oldAction = $_SESSION['old_action'] ?? 'enkripsi';
@@ -12,6 +13,7 @@ $hasResult = isset($_SESSION['has_result']) && $_SESSION['has_result'] === true;
 unset(
     $_SESSION['error'],
     $_SESSION['result'],
+    $_SESSION['download_name'],
     $_SESSION['old_text'],
     $_SESSION['old_key'],
     $_SESSION['old_action'],
@@ -22,16 +24,6 @@ function e($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-function filenamePart($value) {
-    $part = preg_replace('/[^A-Za-z0-9]+/', ' ', trim((string) $value));
-    $part = rtrim(substr(trim(preg_replace('/\s+/', ' ', $part)), 0, 32));
-
-    return $part !== '' ? $part : 'teks';
-}
-
-$downloadName = $hasResult
-    ? filenamePart($oldText) . '_' . filenamePart($result) . '.txt'
-    : '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -115,19 +107,21 @@ $downloadName = $hasResult
                         <h3>Pesan Anda</h3>
                         <p class="card-description">Huruf besar dan kecil tetap dipertahankan. Spasi, angka, serta tanda baca tidak berubah.</p>
 
-                        <?php if ($error !== ''): ?>
-                            <div class="cipher-feedback status-error" role="alert">
-                                <?= e($error) ?>
-                            </div>
-                        <?php endif; ?>
+                        <div id="cipher-feedback" aria-live="polite">
+                            <?php if ($error !== ''): ?>
+                                <div class="cipher-feedback status-error" role="alert">
+                                    <?= e($error) ?>
+                                </div>
+                            <?php endif; ?>
 
-                        <?php if ($hasResult): ?>
-                            <div class="cipher-feedback status-success" role="status">
-                                <strong>Proses berhasil.</strong>
-                                <span class="cipher-result"><?= e($result) ?></span>
-                                <a class="result-download" href="hasil.txt" download="<?= e($downloadName) ?>">Unduh <?= e($downloadName) ?></a>
-                            </div>
-                        <?php endif; ?>
+                            <?php if ($hasResult): ?>
+                                <div class="cipher-feedback status-success" role="status">
+                                    <strong>Proses berhasil.</strong>
+                                    <span class="cipher-result"><?= e($result) ?></span>
+                                    <a class="result-download" href="hasil.txt" download="<?= e($downloadName) ?>">Unduh <?= e($downloadName) ?></a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
 
                         <form action="cipher-proses.php" method="post" class="cipher-form">
                             <div class="cipher-field">
@@ -192,6 +186,65 @@ $downloadName = $hasResult
     </div>
     <script>
         const tutorialPanel = document.getElementById('tutorial-panel');
+        const cipherForm = document.querySelector('.cipher-form');
+        const cipherFeedback = document.getElementById('cipher-feedback');
+
+        if (cipherForm && cipherFeedback) {
+            const submitButton = cipherForm.querySelector('.button-submit');
+            const submitLabel = submitButton.textContent;
+
+            const showCipherError = (message) => {
+                const error = document.createElement('div');
+                error.className = 'cipher-feedback status-error';
+                error.setAttribute('role', 'alert');
+                error.textContent = message;
+                cipherFeedback.replaceChildren(error);
+            };
+
+            cipherForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                submitButton.disabled = true;
+                submitButton.textContent = 'Memproses...';
+
+                try {
+                    const response = await fetch(cipherForm.action, {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: new FormData(cipherForm)
+                    });
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        showCipherError(data.error || 'Pesan tidak dapat diproses. Silakan coba lagi.');
+                    } else {
+                        const success = document.createElement('div');
+                        success.className = 'cipher-feedback status-success';
+                        success.setAttribute('role', 'status');
+
+                        const heading = document.createElement('strong');
+                        heading.textContent = 'Proses berhasil.';
+
+                        const result = document.createElement('span');
+                        result.className = 'cipher-result';
+                        result.textContent = data.result;
+
+                        const download = document.createElement('a');
+                        download.className = 'result-download';
+                        download.href = `hasil.txt?v=${Date.now()}`;
+                        download.download = data.download_name;
+                        download.textContent = `Unduh ${data.download_name}`;
+
+                        success.append(heading, result, download);
+                        cipherFeedback.replaceChildren(success);
+                    }
+                } catch (error) {
+                    showCipherError('Terjadi kendala saat memproses pesan. Silakan coba lagi.');
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = submitLabel;
+                }
+            });
+        }
 
         document.querySelectorAll('[data-open-tutorial]').forEach((trigger) => {
             trigger.addEventListener('click', () => {
