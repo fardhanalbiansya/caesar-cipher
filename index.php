@@ -21,6 +21,17 @@ unset(
 function e($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
+
+function filenamePart($value) {
+    $part = preg_replace('/[^A-Za-z0-9]+/', ' ', trim((string) $value));
+    $part = rtrim(substr(trim(preg_replace('/\s+/', ' ', $part)), 0, 32));
+
+    return $part !== '' ? $part : 'teks';
+}
+
+$downloadName = $hasResult
+    ? filenamePart($oldText) . '_' . filenamePart($result) . '.txt'
+    : '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -67,7 +78,7 @@ function e($value) {
 
                 <div class="hero-art" role="img" aria-label="Ilustrasi gembok dan rangkaian elektronik">
                     <span class="art-label art-label-top">LETTER SHIFT</span>
-                    <div class="hero-image-wrap"><img class="mask-image" src="assets/security-network.png" alt=""></div>
+                    <div class="hero-image-wrap"><img class="mask-image" src="assets/caesar-chiper.png" alt=""></div>
                     <span class="art-label art-label-bottom">CAESAR CIPHER</span>
                 </div>
             </section>
@@ -99,7 +110,6 @@ function e($value) {
                                     <path d="m16 10 3 2-3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
-                            <span class="step-number">01 / CAESAR CIPHER</span>
                         </div>
 
                         <h3>Pesan Anda</h3>
@@ -115,13 +125,13 @@ function e($value) {
                             <div class="cipher-feedback status-success" role="status">
                                 <strong>Proses berhasil.</strong>
                                 <span class="cipher-result"><?= e($result) ?></span>
-                                <a class="result-download" href="hasil.txt" download>Unduh hasil.txt <span aria-hidden="true">↓</span></a>
+                                <a class="result-download" href="hasil.txt" download="<?= e($downloadName) ?>">Unduh <?= e($downloadName) ?></a>
                             </div>
                         <?php endif; ?>
 
                         <form action="cipher-proses.php" method="post" class="cipher-form">
                             <div class="cipher-field">
-                                <label class="field-label" for="teks">Teks <span>INPUT</span></label>
+                                <label class="field-label" for="teks">Teks</label>
                                 <textarea class="text-area" id="teks" name="teks" placeholder="Masukkan pesan yang ingin diproses..." required><?= e($oldText) ?></textarea>
                                 <p class="field-hint">Contoh: HELLO dengan kunci 3 menjadi KHOOR.</p>
                             </div>
@@ -133,7 +143,7 @@ function e($value) {
                                 </div>
 
                                 <div class="cipher-field">
-                                    <label class="field-label" for="aksi">Aksi <span>MODE</span></label>
+                                    <label class="field-label" for="aksi">Aksi</label>
                                     <select class="cipher-control" name="aksi" id="aksi" required>
                                         <option value="enkripsi" <?= $oldAction === 'enkripsi' ? 'selected' : '' ?>>Enkripsi</option>
                                         <option value="dekripsi" <?= $oldAction === 'dekripsi' ? 'selected' : '' ?>>Dekripsi</option>
