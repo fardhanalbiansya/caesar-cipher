@@ -62,8 +62,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .brand-light { color: var(--accent); font-weight: 500; }
 
 .main-nav { display: flex; align-items: center; gap: 31px; margin-left: 34px; }
-.main-nav a, .header-link { font-size: 13px; color: #666; transition: color .18s ease; }
-.main-nav a:hover, .header-link:hover { color: var(--accent); }
+.main-nav a, .main-nav button, .header-link { font-size: 13px; color: #666; transition: color .18s ease; }
+.main-nav a:hover, .main-nav button:hover, .header-link:hover { color: var(--accent); }
+.main-nav button { padding: 0; border: 0; background: transparent; cursor: pointer; }
 .header-link { color: var(--accent); font-weight: 700; }
 .header-link span { margin-left: 5px; }
 
@@ -133,8 +134,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .capability-icon { color: #555; font-size: 21px; line-height: 1; }
 .capability-text .capability-icon { font-size: 16px; font-weight: 700; }
 
-.tools-section { padding: 86px 0 88px; scroll-margin-top: 24px; }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 27px; }
+.tools-section { padding: 86px 0 88px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 27px; scroll-margin-top: 24px; }
 .section-heading .eyebrow, .how-heading .eyebrow { margin-bottom: 13px; }
 .section-heading h2, .how-heading h2 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -1.3px; }
 .section-intro { max-width: 350px; margin: 0 0 2px; color: #666; font-size: 14px; line-height: 1.7; }
@@ -172,13 +173,36 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .extract-form { padding-top: 0; }
 .extract-note { display: flex; align-items: center; gap: 8px; min-height: 66px; margin: 0 0 19px; color: #666; font-size: 12px; }
 
-.how-section { padding: 38px 0 73px; border-top: 1px solid #ededeb; scroll-margin-top: 24px; }
-.how-heading { margin-bottom: 26px; }
-.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
-.how-step { padding-top: 16px; border-top: 2px solid #ddd; }
+.tutorial-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(470px, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-left: 1px solid var(--line);
+    color: var(--ink);
+    background: #fff;
+    box-shadow: -20px 0 60px rgba(0, 0, 0, .14);
+}
+.tutorial-panel::backdrop { background: rgba(23, 23, 23, .28); backdrop-filter: blur(2px); }
+.tutorial-panel-inner { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
+.tutorial-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
+.tutorial-panel-top .eyebrow { margin: 0; }
+.tutorial-close { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #ddd; border-radius: 10px; color: #333; background: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.tutorial-close:hover { background: #f4f4f4; }
+.how-heading { margin-bottom: 15px; }
+.how-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.how-step { padding: 19px 0 21px; border-top: 1px solid #ddd; }
+.how-step:last-child { border-bottom: 1px solid #ddd; }
 .how-step > span { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .9px; }
 .how-step h3 { margin: 12px 0 7px; font-size: 16px; font-weight: 700; }
-.how-step p { max-width: 290px; margin: 0; color: #666; font-size: 13px; line-height: 1.65; }
+.how-step p { max-width: none; margin: 0; color: #666; font-size: 13px; line-height: 1.65; }
+.tutorial-intro { margin: 0 0 24px; color: #666; font-size: 14px; line-height: 1.7; }
 
 .site-footer { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #e8e8e8; }
 .footer-brand { font-size: 14px; }
@@ -240,9 +264,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     .card-description { font-size: 13px; }
     .card-description { min-height: 0; }
     .extract-note { min-height: 48px; }
-    .how-section { padding: 34px 0 54px; }
-    .how-grid { grid-template-columns: 1fr; gap: 17px; }
-    .how-step { padding-top: 12px; }
+    .tutorial-panel { width: 100vw; }
+    .tutorial-panel-inner { padding: 24px 20px; }
+    .tutorial-panel-top { margin-bottom: 30px; }
+    .how-grid { gap: 0; }
+    .how-step { padding: 16px 0 18px; }
     .how-step h3 { margin-top: 8px; }
     .site-footer { min-height: 75px; flex-wrap: wrap; justify-content: space-between; gap: 7px 14px; padding: 15px 0; }
     .site-footer > p { order: 3; flex-basis: 100%; }

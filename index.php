@@ -45,7 +45,7 @@ function e($value) {
 
             <nav class="main-nav" aria-label="Navigasi utama">
                 <a href="#alat">Alat</a>
-                <a href="#cara-kerja">Cara kerja</a>
+                <button class="nav-panel-trigger" type="button" data-open-tutorial aria-haspopup="dialog" aria-controls="tutorial-panel">Cara kerja</button>
                 <a href="#tentang">Tentang</a>
             </nav>
 
@@ -60,7 +60,7 @@ function e($value) {
                     <p class="hero-description">Geser huruf untuk menyamarkan pesan, lalu kembalikan ke teks semula dengan kunci yang sama.</p>
                     <div class="hero-actions">
                         <a class="button button-dark" href="#alat">Mulai proses</a>
-                        <a class="button button-quiet" href="#cara-kerja">Pelajari caranya</a>
+                        <button class="button button-quiet" type="button" data-open-tutorial aria-haspopup="dialog" aria-controls="tutorial-panel">Pelajari caranya</button>
                     </div>
                     <p class="hero-caption"><span class="caption-mark" aria-hidden="true">✓</span> Teks diproses langsung melalui formulir ini.</p>
                 </div>
@@ -225,8 +225,8 @@ function e($value) {
                 </div>
             </section>
 
-            <section class="tools-section" id="alat" aria-labelledby="tools-title">
-                <div class="section-heading">
+            <section class="tools-section" aria-labelledby="tools-title">
+                <div class="section-heading" id="alat">
                     <div>
                         <p class="eyebrow"><span class="eyebrow-dot"></span> RUANG KERJA</p>
                         <h2 id="tools-title">Atur pesan yang ingin diproses.</h2>
@@ -291,18 +291,24 @@ function e($value) {
                 </div>
             </section>
 
-            <section class="how-section" id="cara-kerja" aria-labelledby="how-title">
+        </main>
+
+        <dialog class="tutorial-panel" id="tutorial-panel" aria-labelledby="how-title">
+            <div class="tutorial-panel-inner">
+                <div class="tutorial-panel-top">
+                    <button class="tutorial-close" type="button" data-close-tutorial aria-label="Tutup panduan">&times;</button>
+                </div>
                 <div class="how-heading">
-                    <p class="eyebrow"><span class="eyebrow-dot"></span> CARA KERJA</p>
                     <h2 id="how-title">Tiga langkah untuk mengolah pesan.</h2>
                 </div>
+                <p class="tutorial-intro">Gunakan formulir Caesar Cipher untuk menyamarkan pesan atau mengembalikannya ke teks semula.</p>
                 <div class="how-grid">
-                    <div class="how-step"><span>01</span><h3>Masukkan teks</h3><p>Tulis pesan yang ingin dienkripsi atau dekripsi.</p></div>
-                    <div class="how-step"><span>02</span><h3>Pilih kunci dan aksi</h3><p>Tentukan pergeseran 1–25, lalu pilih mode yang sesuai.</p></div>
-                    <div class="how-step"><span>03</span><h3>Proses dan unduh</h3><p>Lihat hasilnya di halaman ini dan unduh sebagai file TXT.</p></div>
+                    <div class="how-step"><span>01</span><h3>Masukkan teks</h3><p>Tulis atau tempel pesan pada kolom Teks. Huruf besar, spasi, angka, dan tanda baca tetap dipertahankan.</p></div>
+                    <div class="how-step"><span>02</span><h3>Pilih kunci dan aksi</h3><p>Masukkan kunci pergeseran 1–25, lalu pilih Enkripsi untuk menggeser huruf maju atau Dekripsi untuk menggesernya kembali.</p></div>
+                    <div class="how-step"><span>03</span><h3>Proses dan unduh</h3><p>Tekan Proses pesan untuk melihat hasilnya. Setelah berhasil, unduh hasil dalam format TXT.</p></div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </dialog>
 
         <footer class="site-footer" id="tentang">
             <a class="brand footer-brand" href="#beranda">
@@ -318,5 +324,25 @@ function e($value) {
             <a href="#beranda" class="back-top">Kembali ke atas</a>
         </footer>
     </div>
+    <script>
+        const tutorialPanel = document.getElementById('tutorial-panel');
+
+        document.querySelectorAll('[data-open-tutorial]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                if (!tutorialPanel.open) tutorialPanel.showModal();
+            });
+        });
+
+        document.querySelector('[data-close-tutorial]').addEventListener('click', () => tutorialPanel.close());
+        tutorialPanel.addEventListener('click', (event) => {
+            const panelBounds = tutorialPanel.getBoundingClientRect();
+            const clickedOutsidePanel = event.clientX < panelBounds.left
+                || event.clientX > panelBounds.right
+                || event.clientY < panelBounds.top
+                || event.clientY > panelBounds.bottom;
+
+            if (clickedOutsidePanel) tutorialPanel.close();
+        });
+    </script>
 </body>
 </html>
