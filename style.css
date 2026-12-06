@@ -302,13 +302,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     margin-bottom: 25px;
 }
 
-.mask-art {
+.hero-image-wrap {
     width: min(64%, 270px);
     display: grid;
     place-items: center;
 }
 
-.mask-art svg {
+.mask-image {
     display: block;
     width: 100%;
     height: auto;
@@ -416,7 +416,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 }
 
 @media (max-width: 600px) {
-    .mask-art {
+    .hero-image-wrap {
         width: min(64%, 245px);
     }
 
