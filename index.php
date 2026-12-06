@@ -329,11 +329,15 @@ function e($value) {
 
         document.querySelectorAll('[data-open-tutorial]').forEach((trigger) => {
             trigger.addEventListener('click', () => {
-                if (!tutorialPanel.open) tutorialPanel.showModal();
+                if (!tutorialPanel.open) {
+                    document.body.classList.add('tutorial-open');
+                    tutorialPanel.showModal();
+                }
             });
         });
 
         document.querySelector('[data-close-tutorial]').addEventListener('click', () => tutorialPanel.close());
+        tutorialPanel.addEventListener('close', () => document.body.classList.remove('tutorial-open'));
         tutorialPanel.addEventListener('click', (event) => {
             const panelBounds = tutorialPanel.getBoundingClientRect();
             const clickedOutsidePanel = event.clientX < panelBounds.left
