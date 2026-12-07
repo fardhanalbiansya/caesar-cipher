@@ -171,17 +171,67 @@ function e($value) {
         </dialog>
 
         <footer class="site-footer" id="tentang">
-            <a class="brand footer-brand" href="#beranda">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
-                        <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
-                    </svg>
-                </span>
-                <span>Adhan<span class="brand-light">Code</span></span>
-            </a>
-            <p>© 2026 AdhanCode · Caesar Cipher</p>
-            <a href="#beranda" class="back-top">Kembali ke atas</a>
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div class="footer-identity">
+                        <a class="brand footer-brand" href="#beranda">
+                            <span class="brand-mark" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                            <span>Adhan<span class="brand-light">Code</span></span>
+                        </a>
+                        <p>Belajar kriptografi klasik lewat pergeseran huruf.</p>
+                    </div>
+                    <nav class="footer-nav" aria-label="Navigasi footer">
+                        <a href="#alat">Mulai proses</a>
+                        <button type="button" data-open-tutorial aria-haspopup="dialog" aria-controls="tutorial-panel">Cara kerja</button>
+                        <a href="#beranda">Kembali ke beranda</a>
+                    </nav>
+                </div>
+
+                <div class="footer-columns">
+                    <section class="footer-column" aria-labelledby="footer-tools-title">
+                        <h2 id="footer-tools-title">Mulai</h2>
+                        <a href="#teks">Tulis pesan</a>
+                        <a href="#kunci">Atur kunci pergeseran</a>
+                        <a href="#aksi">Pilih enkripsi atau dekripsi</a>
+                    </section>
+                    <section class="footer-column" aria-labelledby="footer-guide-title">
+                        <h2 id="footer-guide-title">Panduan</h2>
+                        <button type="button" data-open-tutorial aria-haspopup="dialog" aria-controls="tutorial-panel">Langkah penggunaan</button>
+                        <a href="#alat">Contoh kunci 3: HELLO → KHOOR</a>
+                        <a href="#cipher-feedback">Lihat area hasil</a>
+                    </section>
+                    <section class="footer-column" aria-labelledby="footer-cipher-title">
+                        <h2 id="footer-cipher-title">Tentang Caesar Cipher</h2>
+                        <p>Metode ini menggeser setiap huruf A–Z sesuai angka kunci. Spasi, angka, dan tanda baca tetap seperti semula.</p>
+                    </section>
+                    <section class="footer-column" aria-labelledby="footer-note-title">
+                        <h2 id="footer-note-title">Catatan</h2>
+                        <p>Caesar Cipher cocok untuk belajar konsep sandi klasik, tetapi tidak untuk melindungi informasi rahasia.</p>
+                    </section>
+                </div>
+
+                <div class="footer-community">
+                    <div class="footer-social-icons" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false" fill-rule="evenodd"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+                        <svg viewBox="0 0 24 24" focusable="false" fill-rule="evenodd"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 18.5H5V9.4h3v9.1ZM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Zm12.5 10.3h-3v-4.4c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.5h-3V9.4h2.9v1.2h.1c.4-.8 1.4-1.5 2.8-1.5 3 0 3.5 2 3.5 4.6v4.8Z"/></svg>
+                        <svg viewBox="0 0 24 24" focusable="false" fill-rule="evenodd"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16 16 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.2.7 13.2 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-1.9-1.8-.9.4-.3a13 13 0 0 0 11.4 0l.4.3-1.8.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.6-3.2-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+                        <svg viewBox="0 0 24 24" focusable="false" fill-rule="evenodd"><path d="M21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h9.7v-7.8H10v-3h2.7V8.9c0-2.7 1.6-4.2 4-4.2 1.1 0 2.2.1 2.5.1v2.9h-1.7c-1.3 0-1.6.6-1.6 1.5v2h3.1l-.4 3h-2.7V22H21a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/></svg>
+                        <svg viewBox="0 0 24 24" focusable="false" fill-rule="evenodd"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                    </div>
+                    <a class="footer-about" href="#footer-cipher-title">ABOUT</a>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2026 AdhanCode · Caesar Cipher</p>
+                    <span>Dibuat untuk belajar kriptografi klasik</span>
+                    <a href="#beranda" class="back-top">↑ Kembali ke atas</a>
+                </div>
+            </div>
         </footer>
     </div>
     <script>
@@ -221,7 +271,7 @@ function e($value) {
             }
 
             const distance = targetY - startY;
-            const duration = Math.min(1400, Math.max(900, Math.abs(distance) * 0.75));
+            const duration = Math.min(1200, Math.max(750, Math.abs(distance) * 0.65));
             const startedAt = performance.now();
             document.documentElement.classList.add('alat-scroll-active');
             alatScrollController = new AbortController();

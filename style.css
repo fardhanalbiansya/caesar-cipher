@@ -35,11 +35,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); outline-offset: 3px; }
 
 .site-shell {
+    --shell-gutter: clamp(18px, 4vw, 64px);
     width: 100%;
     min-height: 100vh;
     background: #fff;
     margin: 0;
-    padding: 0 clamp(18px, 4vw, 64px);
+    padding: 0 var(--shell-gutter);
 }
 
 .site-header {
@@ -216,11 +217,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .how-step p { max-width: none; margin: 0; color: #666; font-size: 13px; line-height: 1.65; }
 .tutorial-intro { margin: 0 0 24px; color: #666; font-size: 14px; line-height: 1.7; }
 
-.site-footer { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #e8e8e8; }
-.footer-brand { font-size: 14px; }
-.footer-brand .brand-mark { width: 20px; height: 20px; }
-.site-footer > p { margin: 0; color: #777; font-size: 12px; }
-.back-top { color: #444; font-size: 12px; font-weight: 600; }
+.site-footer {
+    margin: 0 calc(var(--shell-gutter) * -1);
+    padding: 48px var(--shell-gutter) 18px;
+    color: #ededf0;
+    background: #252630;
+}
+.footer-inner { width: min(100%, 1440px); margin: 0 auto; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.footer-identity p { margin: 9px 0 0 32px; color: #bfc0c8; font-size: 12px; }
+.footer-brand { color: #f4f4f6; font-size: 16px; }
+.footer-brand .brand-mark { width: 22px; height: 22px; }
+.footer-brand .brand-light { color: #c8c8cf; }
+.footer-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); }
+.footer-nav a, .footer-nav button { padding: 0; border: 0; color: #e9e2b1; background: transparent; font-size: 12px; cursor: pointer; transition: color .18s ease; }
+.footer-nav a:hover, .footer-nav button:hover { color: #fff; }
+.footer-columns { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1.3fr; gap: clamp(22px, 4vw, 58px); padding: 30px 0 34px; }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.footer-column h2 { margin: 0 0 5px; color: #e9e2b1; font-size: 12px; font-weight: 600; letter-spacing: .45px; }
+.footer-column a, .footer-column button { padding: 0; border: 0; color: #d1d1d7; background: transparent; font-size: 12px; line-height: 1.45; text-align: left; cursor: pointer; transition: color .18s ease; }
+.footer-column a:hover, .footer-column button:hover { color: #fff; }
+.footer-column p { max-width: 290px; margin: 0; color: #c1c1c9; font-size: 12px; line-height: 1.65; }
+.footer-community { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 7px 0 20px; }
+.footer-social-icons { display: flex; align-items: center; gap: 12px; color: #d7d7de; }
+.footer-social-icons svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+.footer-about { color: #d7d7de; font-size: 12px; letter-spacing: .8px; }
+.footer-about:hover { color: #e9e2b1; }
+.footer-bottom { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .14); color: #bfc0c8; font-size: 11px; }
+.footer-bottom p { margin: 0; }
+.back-top { color: #ededf0; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.back-top:hover { color: #e9e2b1; }
+.site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: rgba(255, 255, 255, .75); }
 
 /* Halaman hasil dari proses.php */
 .result-shell { min-height: 100vh; display: flex; flex-direction: column; }
@@ -238,7 +265,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .result-footer { justify-content: center; }
 
 @media (max-width: 800px) {
-    .site-shell { padding-right: 22px; padding-left: 22px; }
+    .site-shell { --shell-gutter: 22px; }
     .hero { grid-template-columns: 1fr 1fr; min-height: 390px; gap: 0; }
     .hero h1 { font-size: clamp(39px, 6vw, 52px); letter-spacing: -2.8px; }
     .hero-art { min-height: 310px; margin-right: -12px; }
@@ -247,10 +274,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     .section-intro { max-width: 250px; }
     .tool-card { padding: 22px 20px; }
     .capability-list { gap: 12px; }
+    .footer-columns { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 600px) {
-    .site-shell { padding-right: 16px; padding-left: 16px; }
+    .site-shell { --shell-gutter: 16px; }
     .site-header { height: 67px; }
     .main-nav { display: none; }
     .header-link { font-size: 11px; }
@@ -282,8 +310,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     .how-grid { gap: 0; }
     .how-step { padding: 16px 0 18px; }
     .how-step h3 { margin-top: 8px; }
-    .site-footer { min-height: 75px; flex-wrap: wrap; justify-content: space-between; gap: 7px 14px; padding: 15px 0; }
-    .site-footer > p { order: 3; flex-basis: 100%; }
+    .site-footer { padding: 34px var(--shell-gutter) 17px; }
+    .footer-top { align-items: flex-start; flex-direction: column; gap: 20px; }
+    .footer-identity p { margin-left: 0; }
+    .footer-nav { flex-wrap: wrap; gap: 14px 20px; }
+    .footer-columns { gap: 25px 20px; padding: 25px 0; }
+    .footer-bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
     .result-main { padding: 45px 0; }
     .result-card { padding: 29px 22px; }
     .result-card h1 { font-size: 28px; }
