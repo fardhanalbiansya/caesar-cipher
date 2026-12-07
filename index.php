@@ -188,6 +188,75 @@ function e($value) {
         const tutorialPanel = document.getElementById('tutorial-panel');
         const cipherForm = document.querySelector('.cipher-form');
         const cipherFeedback = document.getElementById('cipher-feedback');
+        const alatTarget = document.getElementById('alat');
+        let alatScrollFrame = 0;
+        let alatScrollController;
+
+        const cancelAlatScroll = () => {
+            if (alatScrollFrame) cancelAnimationFrame(alatScrollFrame);
+            alatScrollFrame = 0;
+            alatScrollController?.abort();
+            alatScrollController = undefined;
+            document.documentElement.classList.remove('alat-scroll-active');
+        };
+
+        const scrollToAlat = () => {
+            if (!alatTarget) return;
+
+            cancelAlatScroll();
+
+            if (window.location.hash !== '#alat') {
+                window.history.pushState(null, '', '#alat');
+            }
+
+            const scrollMargin = parseFloat(window.getComputedStyle(alatTarget).scrollMarginTop) || 0;
+            const startY = window.scrollY;
+            const targetY = Math.max(0, alatTarget.getBoundingClientRect().top + startY - scrollMargin);
+
+            if (Math.abs(targetY - startY) < 2) {
+                document.documentElement.classList.add('alat-scroll-active');
+                window.scrollTo(0, targetY);
+                document.documentElement.classList.remove('alat-scroll-active');
+                return;
+            }
+
+            const distance = targetY - startY;
+            const duration = Math.min(1400, Math.max(900, Math.abs(distance) * 0.75));
+            const startedAt = performance.now();
+            document.documentElement.classList.add('alat-scroll-active');
+            alatScrollController = new AbortController();
+            const stopOnUserScroll = () => cancelAlatScroll();
+            window.addEventListener('wheel', stopOnUserScroll, { passive: true, signal: alatScrollController.signal });
+            window.addEventListener('touchstart', stopOnUserScroll, { passive: true, signal: alatScrollController.signal });
+
+            const animate = (now) => {
+                const progress = Math.min((now - startedAt) / duration, 1);
+                const eased = progress < 0.5
+                    ? 4 * progress * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+                window.scrollTo(0, startY + distance * eased);
+
+                if (progress < 1) {
+                    alatScrollFrame = requestAnimationFrame(animate);
+                } else {
+                    alatScrollFrame = 0;
+                    alatScrollController?.abort();
+                    alatScrollController = undefined;
+                    document.documentElement.classList.remove('alat-scroll-active');
+                }
+            };
+
+            alatScrollFrame = requestAnimationFrame(animate);
+        };
+
+        document.querySelectorAll('a[href="#alat"]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                scrollToAlat();
+            });
+        });
 
         if (cipherForm && cipherFeedback) {
             const submitButton = cipherForm.querySelector('.button-submit');

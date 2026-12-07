@@ -15,6 +15,7 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+html.alat-scroll-active { scroll-behavior: auto !important; }
 
 body {
     min-height: 100vh;
@@ -190,7 +191,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     background: #fff;
     box-shadow: -20px 0 60px rgba(0, 0, 0, .14);
 }
+.tutorial-panel[open] { animation: tutorial-panel-enter .9s cubic-bezier(.22, 1, .36, 1) both; }
 .tutorial-panel::backdrop { background: rgba(23, 23, 23, .28); backdrop-filter: blur(2px); }
+.tutorial-panel[open]::backdrop { animation: tutorial-backdrop-enter .9s ease both; }
+@keyframes tutorial-panel-enter {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes tutorial-backdrop-enter {
+    from { background-color: rgba(23, 23, 23, 0); }
+    to { background-color: rgba(23, 23, 23, .28); }
+}
 .tutorial-panel-inner { min-height: 100%; display: flex; flex-direction: column; padding: 32px; }
 .tutorial-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
 .tutorial-panel-top .eyebrow { margin: 0; }
