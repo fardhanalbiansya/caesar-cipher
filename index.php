@@ -36,7 +36,7 @@ function e($value) {
 <body id="beranda">
     <div class="site-shell">
         <header class="site-header">
-            <a class="brand" href="index.php" aria-label="AdhanCode, beranda">
+            <a class="brand" href="#beranda" aria-label="AdhanCode, beranda">
                 <span class="brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
@@ -107,22 +107,6 @@ function e($value) {
                         <h3>Pesan Anda</h3>
                         <p class="card-description">Huruf besar dan kecil tetap dipertahankan. Spasi, angka, serta tanda baca tidak berubah.</p>
 
-                        <div id="cipher-feedback" aria-live="polite">
-                            <?php if ($error !== ''): ?>
-                                <div class="cipher-feedback status-error" role="alert">
-                                    <?= e($error) ?>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ($hasResult): ?>
-                                <div class="cipher-feedback status-success" role="status">
-                                    <strong>Proses berhasil.</strong>
-                                    <span class="cipher-result"><?= e($result) ?></span>
-                                    <a class="result-download" href="hasil.txt" download="<?= e($downloadName) ?>">Unduh <?= e($downloadName) ?></a>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-
                         <form action="cipher-proses.php" method="post" class="cipher-form">
                             <div class="cipher-field">
                                 <label class="field-label" for="teks">Teks</label>
@@ -146,6 +130,22 @@ function e($value) {
                             </div>
 
                             <button class="button button-dark button-submit" type="submit">Proses pesan</button>
+
+                            <div id="cipher-feedback" aria-live="polite">
+                                <?php if ($error !== ''): ?>
+                                    <div class="cipher-feedback status-error" role="alert">
+                                        <?= e($error) ?>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($hasResult): ?>
+                                    <div class="cipher-feedback status-success" role="status">
+                                        <strong>Proses berhasil.</strong>
+                                        <span class="cipher-result"><?= e($result) ?></span>
+                                        <a class="result-download" href="hasil.txt" download="<?= e($downloadName) ?>">Unduh <?= e($downloadName) ?></a>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </form>
                     </article>
                 </div>
@@ -238,46 +238,58 @@ function e($value) {
         const tutorialPanel = document.getElementById('tutorial-panel');
         const cipherForm = document.querySelector('.cipher-form');
         const cipherFeedback = document.getElementById('cipher-feedback');
-        const alatTarget = document.getElementById('alat');
-        let alatScrollFrame = 0;
-        let alatScrollController;
+        let scrollAnimationFrame = 0;
+        let scrollController;
 
-        const cancelAlatScroll = () => {
-            if (alatScrollFrame) cancelAnimationFrame(alatScrollFrame);
-            alatScrollFrame = 0;
-            alatScrollController?.abort();
-            alatScrollController = undefined;
-            document.documentElement.classList.remove('alat-scroll-active');
+        const cancelSmoothScroll = () => {
+            if (scrollAnimationFrame) cancelAnimationFrame(scrollAnimationFrame);
+            scrollAnimationFrame = 0;
+            scrollController?.abort();
+            scrollController = undefined;
+            document.documentElement.classList.remove('custom-scroll-active');
         };
 
-        const scrollToAlat = () => {
-            if (!alatTarget) return;
+        const scrollToTarget = (target, { hash = '', updateHash = false, focusTarget = false } = {}) => {
+            if (!target) return;
 
-            cancelAlatScroll();
+            cancelSmoothScroll();
 
-            if (window.location.hash !== '#alat') {
-                window.history.pushState(null, '', '#alat');
+            if (updateHash && hash && window.location.hash !== hash) {
+                window.history.pushState(null, '', hash);
             }
 
-            const scrollMargin = parseFloat(window.getComputedStyle(alatTarget).scrollMarginTop) || 0;
+            const scrollMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
             const startY = window.scrollY;
-            const targetY = Math.max(0, alatTarget.getBoundingClientRect().top + startY - scrollMargin);
+            const targetY = Math.max(0, target.getBoundingClientRect().top + startY - scrollMargin);
+
+            const finishScroll = () => {
+                scrollAnimationFrame = 0;
+                scrollController?.abort();
+                scrollController = undefined;
+                document.documentElement.classList.remove('custom-scroll-active');
+                if (focusTarget) target.focus({ preventScroll: true });
+            };
 
             if (Math.abs(targetY - startY) < 2) {
-                document.documentElement.classList.add('alat-scroll-active');
+                document.documentElement.classList.add('custom-scroll-active');
                 window.scrollTo(0, targetY);
-                document.documentElement.classList.remove('alat-scroll-active');
+                finishScroll();
                 return;
             }
 
             const distance = targetY - startY;
             const duration = Math.min(1200, Math.max(750, Math.abs(distance) * 0.65));
             const startedAt = performance.now();
-            document.documentElement.classList.add('alat-scroll-active');
-            alatScrollController = new AbortController();
-            const stopOnUserScroll = () => cancelAlatScroll();
-            window.addEventListener('wheel', stopOnUserScroll, { passive: true, signal: alatScrollController.signal });
-            window.addEventListener('touchstart', stopOnUserScroll, { passive: true, signal: alatScrollController.signal });
+            document.documentElement.classList.add('custom-scroll-active');
+            scrollController = new AbortController();
+            const stopOnUserScroll = (event) => {
+                if (event.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
+                cancelSmoothScroll();
+            };
+            window.addEventListener('wheel', stopOnUserScroll, { passive: true, signal: scrollController.signal });
+            window.addEventListener('touchstart', stopOnUserScroll, { passive: true, signal: scrollController.signal });
+            window.addEventListener('pointerdown', stopOnUserScroll, { passive: true, signal: scrollController.signal });
+            window.addEventListener('keydown', stopOnUserScroll, { signal: scrollController.signal });
 
             const animate = (now) => {
                 const progress = Math.min((now - startedAt) / duration, 1);
@@ -288,23 +300,27 @@ function e($value) {
                 window.scrollTo(0, startY + distance * eased);
 
                 if (progress < 1) {
-                    alatScrollFrame = requestAnimationFrame(animate);
+                    scrollAnimationFrame = requestAnimationFrame(animate);
                 } else {
-                    alatScrollFrame = 0;
-                    alatScrollController?.abort();
-                    alatScrollController = undefined;
-                    document.documentElement.classList.remove('alat-scroll-active');
+                    finishScroll();
                 }
             };
 
-            alatScrollFrame = requestAnimationFrame(animate);
+            scrollAnimationFrame = requestAnimationFrame(animate);
         };
 
-        document.querySelectorAll('a[href="#alat"]').forEach((link) => {
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
             link.addEventListener('click', (event) => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                if (!link.hash || link.hash === '#') return;
+                const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+                if (!target) return;
                 event.preventDefault();
-                scrollToAlat();
+                scrollToTarget(target, {
+                    hash: link.hash,
+                    updateHash: true,
+                    focusTarget: target.matches('textarea, input, select')
+                });
             });
         });
 
@@ -318,6 +334,22 @@ function e($value) {
                 error.setAttribute('role', 'alert');
                 error.textContent = message;
                 cipherFeedback.replaceChildren(error);
+                animateCipherFeedback(error);
+            };
+
+            const animateCipherFeedback = (feedback) => {
+                feedback.animate(
+                    [
+                        { opacity: 0, transform: 'translateY(12px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ],
+                    { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+                );
+
+                const bounds = cipherFeedback.getBoundingClientRect();
+                if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+                    scrollToTarget(cipherFeedback);
+                }
             };
 
             cipherForm.addEventListener('submit', async (event) => {
@@ -355,6 +387,7 @@ function e($value) {
 
                         success.append(heading, result, download);
                         cipherFeedback.replaceChildren(success);
+                        animateCipherFeedback(success);
                     }
                 } catch (error) {
                     showCipherError('Terjadi kendala saat memproses pesan. Silakan coba lagi.');
@@ -368,14 +401,34 @@ function e($value) {
         document.querySelectorAll('[data-open-tutorial]').forEach((trigger) => {
             trigger.addEventListener('click', () => {
                 if (!tutorialPanel.open) {
+                    tutorialPanel.classList.remove('is-closing');
                     document.body.classList.add('tutorial-open');
                     tutorialPanel.showModal();
                 }
             });
         });
 
-        document.querySelector('[data-close-tutorial]').addEventListener('click', () => tutorialPanel.close());
-        tutorialPanel.addEventListener('close', () => document.body.classList.remove('tutorial-open'));
+        const closeTutorial = () => {
+            if (tutorialPanel.open && !tutorialPanel.classList.contains('is-closing')) {
+                tutorialPanel.classList.add('is-closing');
+            }
+        };
+
+        document.querySelector('[data-close-tutorial]').addEventListener('click', closeTutorial);
+        tutorialPanel.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            closeTutorial();
+        });
+        tutorialPanel.addEventListener('animationend', (event) => {
+            if (event.target === tutorialPanel && event.animationName === 'tutorial-panel-exit') {
+                tutorialPanel.classList.remove('is-closing');
+                tutorialPanel.close();
+            }
+        });
+        tutorialPanel.addEventListener('close', () => {
+            tutorialPanel.classList.remove('is-closing');
+            document.body.classList.remove('tutorial-open');
+        });
         tutorialPanel.addEventListener('click', (event) => {
             const panelBounds = tutorialPanel.getBoundingClientRect();
             const clickedOutsidePanel = event.clientX < panelBounds.left
@@ -383,7 +436,7 @@ function e($value) {
                 || event.clientY < panelBounds.top
                 || event.clientY > panelBounds.bottom;
 
-            if (clickedOutsidePanel) tutorialPanel.close();
+            if (clickedOutsidePanel) closeTutorial();
         });
     </script>
 </body>
