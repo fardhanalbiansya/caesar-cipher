@@ -225,7 +225,9 @@ function e($value) {
                         </a>
                         <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill-rule="evenodd"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16 16 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.2.7 13.2 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-1.9-1.8-.9.4-.3a13 13 0 0 0 11.4 0l.4.3-1.8.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.6-3.2-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
                         <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill-rule="evenodd"><path d="M21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h9.7v-7.8H10v-3h2.7V8.9c0-2.7 1.6-4.2 4-4.2 1.1 0 2.2.1 2.5.1v2.9h-1.7c-1.3 0-1.6.6-1.6 1.5v2h3.1l-.4 3h-2.7V22H21a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/></svg>
-                        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill-rule="evenodd"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                        <a href="https://www.instagram.com/parrdhannn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram parrdhannn">
+                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill-rule="evenodd"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm5.1-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                        </a>
                     </div>
                     <a class="footer-about" href="#footer-cipher-title">ABOUT</a>
                 </div>
