@@ -449,6 +449,41 @@ function e($value) {
 
             if (clickedOutsidePanel) closeTutorial();
         });
+
+        const scrollRevealGroups = [
+            document.querySelectorAll('.hero-copy > *'),
+            document.querySelectorAll('.hero-art'),
+            document.querySelectorAll('.capabilities > p, .capabilities .capability'),
+            document.querySelectorAll('.tools-section .section-heading > *'),
+            document.querySelectorAll('.tool-card > *'),
+            document.querySelectorAll('.footer-top > *'),
+            document.querySelectorAll('.footer-column > *'),
+            document.querySelectorAll('.footer-community > *'),
+            document.querySelectorAll('.footer-bottom > *')
+        ];
+
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -48px 0px'
+            });
+
+            document.documentElement.classList.add('has-scroll-reveal');
+            scrollRevealGroups.forEach((group) => {
+                group.forEach((target, index) => {
+                    target.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 110}ms`);
+                    target.dataset.scrollReveal = '';
+                    revealObserver.observe(target);
+                });
+            });
+        }
     </script>
 </body>
 </html>

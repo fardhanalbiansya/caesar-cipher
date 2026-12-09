@@ -27,6 +27,37 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+html.has-scroll-reveal [data-scroll-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+}
+
+html.has-scroll-reveal [data-scroll-reveal].is-visible,
+html.has-scroll-reveal [data-scroll-reveal]:focus-within {
+    opacity: 1;
+    transform: none;
+}
+
+html.has-scroll-reveal [data-scroll-reveal].is-visible {
+    animation: scroll-reveal 1.1s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes scroll-reveal {
+    from { opacity: 0; transform: translate3d(0, 34px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.has-scroll-reveal [data-scroll-reveal] {
+        transform: none;
+    }
+
+    @keyframes scroll-reveal {
+        from { opacity: 0; transform: none; }
+        to { opacity: 1; transform: none; }
+    }
+}
+
 body.tutorial-open { overflow: hidden; }
 
 a { color: inherit; text-decoration: none; }
