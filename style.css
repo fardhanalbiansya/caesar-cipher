@@ -122,7 +122,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .theme-toggle:hover { background: var(--soft); }
 .theme-toggle:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); outline-offset: 3px; }
 .theme-icon { width: 16px; height: 16px; flex: 0 0 auto; }
-.theme-icon[hidden] { display: none; }
+.theme-icon[data-theme-icon="sun"] { display: none; }
+html[data-theme="dark"] .theme-icon[data-theme-icon="moon"] { display: none; }
+html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] { display: block; }
 
 .hero {
     min-height: 458px;

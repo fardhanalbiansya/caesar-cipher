@@ -64,9 +64,9 @@ function e($value) {
             <a class="header-link" href="#alat">Mulai sekarang</a>
             <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
                 <svg class="theme-icon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" fill="currentColor"/>
                 </svg>
-                <svg class="theme-icon" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
+                <svg class="theme-icon" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                 </svg>
@@ -267,17 +267,13 @@ function e($value) {
     <script>
         const themeToggle = document.getElementById('theme-toggle');
         const themeToggleLabel = themeToggle.querySelector('[data-theme-label]');
-        const moonIcon = themeToggle.querySelector('[data-theme-icon="moon"]');
-        const sunIcon = themeToggle.querySelector('[data-theme-icon="sun"]');
-
         const applyTheme = (theme) => {
             const isDark = theme === 'dark';
+            const nextModeLabel = isDark ? 'terang' : 'gelap';
             document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
             themeToggle.setAttribute('aria-pressed', String(isDark));
-            themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-            themeToggleLabel.textContent = isDark ? 'Mode terang' : 'Mode gelap';
-            moonIcon.hidden = isDark;
-            sunIcon.hidden = !isDark;
+            themeToggle.setAttribute('aria-label', `Beralih ke mode ${nextModeLabel}`);
+            themeToggleLabel.textContent = `Mode ${nextModeLabel}`;
         };
 
         applyTheme(document.documentElement.dataset.theme || 'light');
