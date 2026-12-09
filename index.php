@@ -277,14 +277,32 @@ function e($value) {
         };
 
         applyTheme(document.documentElement.dataset.theme || 'light');
+        let themeTransitionFrame = 0;
+        let themeTransitionTimeout = 0;
+
         themeToggle.addEventListener('click', () => {
             const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            applyTheme(nextTheme);
-            try {
-                localStorage.setItem('adhan-code-theme', nextTheme);
-            } catch (error) {
-                // Keep the selected theme for this page view if storage is unavailable.
-            }
+            if (themeTransitionFrame) cancelAnimationFrame(themeTransitionFrame);
+            if (themeTransitionTimeout) clearTimeout(themeTransitionTimeout);
+
+            document.documentElement.classList.add('theme-transitioning');
+            void document.body.offsetHeight;
+            themeTransitionFrame = requestAnimationFrame(() => {
+                themeTransitionFrame = requestAnimationFrame(() => {
+                    themeTransitionFrame = 0;
+                    applyTheme(nextTheme);
+                    try {
+                        localStorage.setItem('adhan-code-theme', nextTheme);
+                    } catch (error) {
+                        // Keep the selected theme for this page view if storage is unavailable.
+                    }
+
+                    themeTransitionTimeout = window.setTimeout(() => {
+                        document.documentElement.classList.remove('theme-transitioning');
+                        themeTransitionTimeout = 0;
+                    }, 2000);
+                });
+            });
         });
 
         const tutorialPanel = document.getElementById('tutorial-panel');
@@ -525,6 +543,28 @@ function e($value) {
                 });
             });
         }
+
+        const clickableSelector = 'a, button, [role="button"]';
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        document.addEventListener('click', (event) => {
+            const source = event.target instanceof Element ? event.target : null;
+            const control = source?.closest(clickableSelector);
+
+            if (!control || control.matches(':disabled') || reducedMotionQuery.matches) return;
+
+            control.animate(
+                [
+                    { transform: 'scale(1)' },
+                    { transform: 'scale(.96)', offset: 0.4 },
+                    { transform: 'scale(1)' }
+                ],
+                {
+                    duration: 280,
+                    easing: 'cubic-bezier(.22, 1, .36, 1)'
+                }
+            );
+        });
     </script>
 </body>
 </html>
