@@ -192,7 +192,7 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
 .hero-caption { display: flex; align-items: center; gap: 8px; margin: 25px 0 0; color: #666; font-size: 12px; }
 .caption-mark { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid #ccc; border-radius: 50%; color: var(--accent); font-size: 10px; }
 
-.hero-art { min-width: 0; position: relative; display: grid; place-items: center; min-height: 380px; border-radius: 22px; background: radial-gradient(ellipse at center, #f4f4f4 0%, #fff 71%); }
+.hero-art { min-width: 0; position: relative; display: grid; place-items: center; min-height: 380px; background: transparent; }
 .artwork { display: block; width: min(100%, 620px); height: auto; overflow: visible; }
 .art-label { position: absolute; display: flex; align-items: center; gap: 9px; color: #999; font-size: 8px; font-weight: 700; letter-spacing: 1.1px; }
 .art-label-top { top: 21%; right: 4%; }
@@ -645,7 +645,7 @@ html[data-theme="dark"] .button-outline:hover { background: #30333d; border-colo
 html[data-theme="dark"] .caption-mark { border-color: #555965; }
 
 html[data-theme="dark"] .hero-art {
-    background: radial-gradient(ellipse at center, #20232a 0%, #13151a 71%);
+    background: transparent;
 }
 html[data-theme="dark"] .mask-image { filter: invert(1) drop-shadow(0 18px 18px rgba(0, 0, 0, .3)); }
 html[data-theme="dark"] .art-label { color: #a0a5af; }
