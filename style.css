@@ -102,6 +102,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
 .main-nav button { padding: 0; border: 0; background: transparent; cursor: pointer; }
 .header-link { color: var(--accent); font-weight: 700; }
 .header-link span { margin-left: 5px; }
+.theme-toggle {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    color: var(--ink);
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.theme-toggle:hover { background: var(--soft); }
+.theme-toggle:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); outline-offset: 3px; }
+.theme-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.theme-icon[hidden] { display: none; }
 
 .hero {
     min-height: 458px;
@@ -325,6 +346,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     .site-header { height: 67px; }
     .main-nav { display: none; }
     .header-link { font-size: 11px; }
+    .theme-toggle { min-height: 36px; padding: 0 9px; }
+    .theme-toggle-label { display: none; }
     .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 48px 0 28px; }
     .hero-copy { padding: 0; }
     .hero h1 { max-width: 440px; font-size: clamp(43px, 12vw, 58px); letter-spacing: -3.1px; }
@@ -540,4 +563,163 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     .caesar-card {
         padding: 22px 18px;
     }
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f0f1f4;
+    --muted: #b1b5be;
+    --soft: #252831;
+    --line: #383b45;
+    --line-dark: #50545f;
+    --accent: #f0f1f4;
+    --accent-dark: #d9dce3;
+    --accent-soft: #2b2e37;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-shell {
+    color: var(--ink);
+    background: #13151a;
+}
+
+html[data-theme="dark"] .site-header { border-color: #343741; }
+html[data-theme="dark"] .main-nav a,
+html[data-theme="dark"] .main-nav button,
+html[data-theme="dark"] .header-link { color: #b9bdc6; }
+html[data-theme="dark"] .main-nav a:hover,
+html[data-theme="dark"] .main-nav button:hover,
+html[data-theme="dark"] .header-link:hover { color: #fff; }
+html[data-theme="dark"] .theme-toggle { border-color: #444853; color: #e7e9ee; }
+html[data-theme="dark"] .theme-toggle:hover { background: #252831; }
+html[data-theme="dark"] .theme-toggle:focus-visible,
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible { outline-color: rgba(255, 255, 255, .55); }
+
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .hero-caption,
+html[data-theme="dark"] .section-intro,
+html[data-theme="dark"] .card-description,
+html[data-theme="dark"] .field-hint,
+html[data-theme="dark"] .how-step p,
+html[data-theme="dark"] .tutorial-intro,
+html[data-theme="dark"] .result-message,
+html[data-theme="dark"] .extract-note { color: #b1b5be; }
+
+html[data-theme="dark"] .button-dark {
+    color: #15171c;
+    background: #f0f1f4;
+    border-color: #f0f1f4;
+}
+html[data-theme="dark"] .button-dark:hover {
+    color: #111318;
+    background: #d9dce3;
+    border-color: #d9dce3;
+}
+html[data-theme="dark"] .button-quiet,
+html[data-theme="dark"] .button-outline {
+    color: #e9ebef;
+    background: #252831;
+    border-color: #414550;
+}
+html[data-theme="dark"] .button-quiet:hover,
+html[data-theme="dark"] .button-outline:hover { background: #30333d; border-color: #5a5e69; }
+html[data-theme="dark"] .caption-mark { border-color: #555965; }
+
+html[data-theme="dark"] .hero-art {
+    background: radial-gradient(ellipse at center, #20232a 0%, #13151a 71%);
+}
+html[data-theme="dark"] .mask-image { filter: invert(1) drop-shadow(0 18px 18px rgba(0, 0, 0, .3)); }
+html[data-theme="dark"] .art-label { color: #a0a5af; }
+
+html[data-theme="dark"] .capabilities {
+    border-color: #343741;
+    background: #1c1e24;
+}
+html[data-theme="dark"] .capabilities > p,
+html[data-theme="dark"] .capability,
+html[data-theme="dark"] .capability-icon { color: #c4c7cf; }
+
+html[data-theme="dark"] .tool-card,
+html[data-theme="dark"] .result-card {
+    border-color: #343741;
+    background: #1a1c22;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, .2);
+}
+html[data-theme="dark"] .tool-card:hover { border-color: #555a65; box-shadow: 0 14px 34px rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .tool-card-secondary { background: #17191f; }
+html[data-theme="dark"] .tool-icon,
+html[data-theme="dark"] .result-symbol {
+    border-color: #414550;
+    color: #e9ebef;
+    background: #272a32;
+}
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .field-label span { color: #e1e3e8; }
+html[data-theme="dark"] .text-area,
+html[data-theme="dark"] .cipher-control {
+    border-color: #40444f;
+    color: #eef0f4;
+    background: #20232a;
+}
+html[data-theme="dark"] .text-area::placeholder { color: #969ba6; }
+html[data-theme="dark"] .text-area:hover,
+html[data-theme="dark"] .text-area:focus,
+html[data-theme="dark"] .cipher-control:hover,
+html[data-theme="dark"] .cipher-control:focus {
+    border-color: #777d89;
+    background: #252831;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .08);
+}
+html[data-theme="dark"] .cipher-control option { color: #eef0f4; background: #20232a; }
+html[data-theme="dark"] .cipher-control:focus-visible { outline-color: rgba(255, 255, 255, .24); }
+html[data-theme="dark"] .file-field {
+    border-color: #414550;
+    background: #20232a;
+}
+html[data-theme="dark"] .file-field:hover,
+html[data-theme="dark"] .file-field:focus-within { border-color: #777d89; background: #252831; }
+html[data-theme="dark"] .file-icon,
+html[data-theme="dark"] .file-icon-pdf,
+html[data-theme="dark"] .has-file .file-icon {
+    color: #e1e3e8;
+    background: #30333d;
+}
+html[data-theme="dark"] .file-copy strong { color: #eef0f4; }
+html[data-theme="dark"] .file-copy small { color: #aeb2bc; }
+html[data-theme="dark"] .has-file { border-color: #555a65; background: #252831; }
+
+html[data-theme="dark"] .tutorial-panel {
+    border-left-color: #383b45;
+    color: var(--ink);
+    background: #191b21;
+    box-shadow: -20px 0 60px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .tutorial-close {
+    border-color: #414550;
+    color: #eceef2;
+    background: #242730;
+}
+html[data-theme="dark"] .tutorial-close:hover { background: #30333d; }
+html[data-theme="dark"] .how-step { border-color: #383b45; }
+html[data-theme="dark"] .site-footer { background: #0d0f13; }
+
+html[data-theme="dark"] .result-back { color: #d7d9df; }
+html[data-theme="dark"] .status-error .result-symbol { border-color: #414550; color: #e7e9ee; background: #272a32; }
+html[data-theme="dark"] .cipher-feedback { border-color: #3b3e48; }
+html[data-theme="dark"] .status-error { color: #f1d8da; background: #302124; }
+html[data-theme="dark"] .status-success { color: #d8f2e5; background: #1c2c25; }
+html[data-theme="dark"] .cipher-result,
+html[data-theme="dark"] .result-download {
+    border-color: #424651;
+    color: #eef0f4;
+    background: #20232a;
+}
+html[data-theme="dark"] .result-download:hover { border-color: #686d79; background: #2a2d36; }
+html[data-theme="dark"] .result-download:active { background: #343741; }
+html[data-theme="dark"] .result-download:focus-visible { outline-color: rgba(255, 255, 255, .36); }
+html[data-theme="dark"] ::selection { color: #121419; background: #c1c8d5; }
+
+@media (max-width: 600px) {
+    html[data-theme="dark"] .theme-toggle { padding: 0 8px; }
 }
