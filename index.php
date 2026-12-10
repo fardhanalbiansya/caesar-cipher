@@ -61,7 +61,6 @@ function e($value) {
                 <a href="#tentang">Tentang</a>
             </nav>
 
-            <a class="header-link" href="#alat">Mulai sekarang</a>
             <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
                 <svg class="theme-icon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" fill="currentColor"/>
