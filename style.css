@@ -403,12 +403,8 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
     .hero h1 { max-width: 440px; font-size: clamp(43px, 12vw, 58px); letter-spacing: -3.1px; }
     .hero-description { max-width: 390px; font-size: 15px; }
     .hero-caption { margin-top: 18px; }
-    .hero-art { min-height: auto; margin: 9px -16px 0; }
-    .artwork { width: 100%; }
-    .art-label { font-size: 7px; }
-    .art-label-top { top: 19%; right: 5%; }
-    .art-label-bottom { bottom: 11%; left: 6%; }
-    .capabilities { padding: 20px 0; }
+    .hero-art { display: none; }
+    .capabilities { display: none; }
     .capability-list { grid-template-columns: 1fr; gap: 17px; }
     .capability { justify-self: center; font-size: 15px; }
     .tools-section { padding: 56px 0 59px; }
