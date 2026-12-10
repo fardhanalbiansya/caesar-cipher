@@ -94,11 +94,32 @@ function e($value) {
             </section>
 
             <section class="capabilities" aria-label="Fitur Caesar Cipher">
-                <p>Proses pesan dengan langkah yang sederhana.</p>
+                <p>Spasi, angka, dan tanda baca tidak ikut bergeser.</p>
                 <div class="capability-list">
-                    <span class="capability"><span class="capability-icon" aria-hidden="true">A–Z</span> Pergeseran huruf</span>
-                    <span class="capability"><span class="capability-icon" aria-hidden="true">↔</span> Enkripsi &amp; dekripsi</span>
-                    <span class="capability capability-text"><span class="capability-icon" aria-hidden="true">↓</span> Unduh hasil</span>
+                    <span class="capability">
+                        <span class="capability-icon" aria-hidden="true">
+                            <svg viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <text x="3" y="15" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">A–Z</text>
+                            </svg>
+                        </span>
+                        <span>Huruf A–Z bergeser sesuai kunci</span>
+                    </span>
+                    <span class="capability">
+                        <span class="capability-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Enkripsi atau dekripsi</span>
+                    </span>
+                    <span class="capability">
+                        <span class="capability-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 3.5h7l4 4v3M14 3.5v4h4M12 11.5v8m-3-3 3 3 3-3M6 21h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Unduh hasil sebagai file .txt</span>
+                    </span>
                 </div>
             </section>
 
