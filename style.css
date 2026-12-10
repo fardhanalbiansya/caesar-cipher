@@ -758,7 +758,7 @@ html[data-theme="dark"] .result-back { color: #d7d9df; }
 html[data-theme="dark"] .status-error .result-symbol { border-color: #414550; color: #e7e9ee; background: #272a32; }
 html[data-theme="dark"] .cipher-feedback { border-color: #3b3e48; }
 html[data-theme="dark"] .status-error { color: #f1d8da; background: #302124; }
-html[data-theme="dark"] .status-success { color: #d8f2e5; background: #1c2c25; }
+html[data-theme="dark"] .status-success { color: #e1e3e8; background: #20232a; }
 html[data-theme="dark"] .cipher-result,
 html[data-theme="dark"] .result-download {
     border-color: #424651;
