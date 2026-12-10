@@ -99,7 +99,7 @@ function e($value) {
                     <span class="capability">
                         <span class="capability-icon" aria-hidden="true">
                             <svg viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <text x="3" y="15" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">A–Z</text>
+                                <text x="14" y="10" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="middle">A–Z</text>
                             </svg>
                         </span>
                         <span>Huruf A–Z bergeser sesuai kunci</span>
