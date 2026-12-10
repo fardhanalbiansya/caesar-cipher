@@ -264,6 +264,8 @@ function e($value) {
             </div>
         </footer>
     </div>
+    <script src="assets/vendor/animation/core.min.js"></script>
+    <script src="assets/vendor/animation/scroll.min.js"></script>
     <script>
         const themeToggle = document.getElementById('theme-toggle');
         const themeToggleLabel = themeToggle.querySelector('[data-theme-label]');
@@ -546,6 +548,81 @@ function e($value) {
 
         const clickableSelector = 'a, button, [role="button"]';
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const wordHeadings = [];
+
+        document.querySelectorAll('.hero h1, .section-heading h2').forEach((heading) => {
+            const label = heading.textContent.trim();
+            const fragment = document.createDocumentFragment();
+            const words = [];
+
+            heading.setAttribute('aria-label', label);
+
+            label.split(/(\s+)/).forEach((word) => {
+                if (/^\s+$/.test(word)) {
+                    fragment.append(document.createTextNode(word));
+                    return;
+                }
+
+                const mask = document.createElement('span');
+                const animatedWord = document.createElement('span');
+                mask.className = 'word-mask';
+                mask.setAttribute('aria-hidden', 'true');
+                animatedWord.className = 'word';
+                animatedWord.textContent = word;
+                mask.append(animatedWord);
+                fragment.append(mask);
+                words.push(animatedWord);
+            });
+
+            heading.replaceChildren(fragment);
+            wordHeadings.push({ heading, words });
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            wordHeadings.forEach(({ heading, words }) => {
+                gsap.fromTo(words, {
+                    autoAlpha: 0,
+                    yPercent: 115
+                }, {
+                    autoAlpha: 1,
+                    yPercent: 0,
+                    duration: reducedMotionQuery.matches ? 0.18 : 0.75,
+                    stagger: reducedMotionQuery.matches ? 0.07 : 0.12,
+                    ease: reducedMotionQuery.matches ? 'none' : 'power3.out',
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: 'top 84%',
+                        once: true
+                    }
+                });
+            });
+
+            if (document.readyState === 'complete') {
+                ScrollTrigger.refresh();
+            } else {
+                window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+            }
+        } else if ('IntersectionObserver' in window) {
+            const wordRevealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.querySelectorAll('.word').forEach((word, index) => {
+                        word.style.setProperty('--word-delay', `${index * 75}ms`);
+                    });
+                    entry.target.classList.add('is-word-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+            wordHeadings.forEach(({ heading }) => {
+                heading.classList.add('has-word-reveal');
+                wordRevealObserver.observe(heading);
+            });
+        }
 
         document.addEventListener('click', (event) => {
             const source = event.target instanceof Element ? event.target : null;

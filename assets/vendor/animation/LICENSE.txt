@@ -1,0 +1,5 @@
+GSAP 3.15.0
+Package: gsap
+License: Standard "No Charge" GSAP License
+Full license terms: https://gsap.com/standard-license/
+The original copyright and license headers remain in the distributed JavaScript files.
