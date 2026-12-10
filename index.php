@@ -115,7 +115,7 @@ function e($value) {
                     <span class="capability">
                         <span class="capability-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M7 3.5h7l4 4v3M14 3.5v4h4M12 11.5v8m-3-3 3 3 3-3M6 21h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 4v11m-4-4 4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </span>
                         <span>Unduh hasil sebagai file .txt</span>
