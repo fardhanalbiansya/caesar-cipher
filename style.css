@@ -106,6 +106,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     grid-column: 3;
     justify-self: end;
     position: relative;
+    width: 120px;
     min-height: 38px;
     display: inline-flex;
     align-items: center;
@@ -130,17 +131,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(0, 0, 0, .25); o
     left: 12px;
     width: 16px;
     height: 16px;
-    transform: translateY(-50%) scale(1);
+    transform: translateY(-50%);
     opacity: 0;
     pointer-events: none;
 }
 .theme-icon[data-theme-icon="moon"] { opacity: 1; }
 html[data-theme="dark"] .theme-icon[data-theme-icon="moon"] {
-    transform: translateY(-50%) rotate(-45deg) scale(.7);
     opacity: 0;
 }
 html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
-    transform: translateY(-50%) rotate(0) scale(1);
     opacity: 1;
 }
 
@@ -396,8 +395,9 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
     .site-shell { --shell-gutter: 16px; }
     .site-header { height: 67px; }
     .main-nav { display: none; }
-    .theme-toggle { min-height: 36px; padding: 0 9px 0 32px; }
+    .theme-toggle { width: 40px; min-height: 36px; padding: 0; }
     .theme-toggle-label { display: none; }
+    .theme-icon { left: 50%; transform: translate(-50%, -50%); }
     .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 48px 0 28px; }
     .hero-copy { padding: 0; }
     .hero h1 { max-width: 440px; font-size: clamp(43px, 12vw, 58px); letter-spacing: -3.1px; }
@@ -771,10 +771,6 @@ html[data-theme="dark"] .result-download:hover { border-color: #686d79; backgrou
 html[data-theme="dark"] .result-download:active { background: #343741; }
 html[data-theme="dark"] .result-download:focus-visible { outline-color: rgba(255, 255, 255, .36); }
 html[data-theme="dark"] ::selection { color: #121419; background: #c1c8d5; }
-
-@media (max-width: 600px) {
-    html[data-theme="dark"] .theme-toggle { padding: 0 8px 0 30px; }
-}
 
 html.theme-transitioning,
 html.theme-transitioning body,
