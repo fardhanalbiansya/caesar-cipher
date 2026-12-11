@@ -14,7 +14,7 @@ Dengan website ini, Anda dapat:
 - Mempertahankan huruf besar dan huruf kecil pada pesan.
 - Membiarkan spasi, angka, tanda baca, dan karakter selain huruf A–Z tetap seperti semula.
 - Melihat hasil pada halaman yang sama dan mengunduhnya dengan nama yang menggabungkan teks masukan dan hasil, misalnya `h_k.txt`.
-- Mengisi teks contoh atau membuat teks acak dari menu garis tiga.
+- Membuat teks acak dari menu garis tiga.
 - Melihat hingga 20 pesan yang berhasil diproses sebelumnya. Riwayat disimpan di browser pada perangkat ini.
 - Membuka panel panduan untuk mempelajari langkah penggunaan.
 - Mengakses tampilan yang menyesuaikan ukuran layar desktop maupun perangkat kecil.
@@ -35,7 +35,7 @@ Caesar Cipher cocok untuk pembelajaran konsep kriptografi dasar. Metode ini tida
 4. Pilih **Enkripsi** untuk menggeser huruf maju atau **Dekripsi** untuk menggesernya kembali.
 5. Tekan **Proses pesan**. Hasilnya akan muncul di bawah formulir tanpa memuat ulang halaman.
 6. Pilih tombol **Unduh** yang menampilkan nama berkas, misalnya `h_k.txt`, untuk menyimpan hasil ke perangkat Anda.
-7. Buka menu garis tiga pada kartu pesan untuk mengisi contoh, membuat teks acak, atau melihat riwayat pemrosesan.
+7. Buka menu garis tiga pada kartu pesan untuk membuat teks acak atau melihat riwayat pemrosesan.
 
 Jika ingin mengetahui langkahnya sebelum mencoba, pilih **Pelajari caranya** atau **Cara kerja** untuk membuka panel panduan.
 

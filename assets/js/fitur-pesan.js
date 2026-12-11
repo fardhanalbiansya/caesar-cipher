@@ -2,6 +2,7 @@
     'use strict';
 
     const toggle = document.getElementById('message-tools-toggle');
+    const toolHeader = toggle?.parentElement;
     const form = document.querySelector('.cipher-form');
     const feedback = document.getElementById('cipher-feedback');
 
@@ -22,17 +23,24 @@
     menu.hidden = true;
 
     const actions = [
-        ['example', 'Teks Contoh'],
-        ['random', 'Teks Acak'],
-        ['history', 'Riwayat Pesan']
+        ['history', 'Riwayat', 'assets/bubble-history.png'],
+        ['random', 'Teks Acak', 'assets/bubble-random.png']
     ];
 
-    actions.forEach(([action, label]) => {
+    actions.forEach(([action, label, imageSource]) => {
         const button = document.createElement('button');
         button.className = 'message-tool-action';
         button.type = 'button';
         button.dataset.messageTool = action;
-        button.textContent = label;
+        const image = document.createElement('img');
+        image.className = 'message-tool-art';
+        image.src = imageSource;
+        image.alt = '';
+        image.setAttribute('aria-hidden', 'true');
+        image.draggable = false;
+        const labelText = document.createElement('span');
+        labelText.textContent = label;
+        button.append(image, labelText);
         menu.append(button);
     });
 
@@ -53,12 +61,14 @@
 
     const closeMenu = (restoreFocus = false) => {
         menu.hidden = true;
+        toolHeader.classList.remove('message-tools-open');
         toggle.setAttribute('aria-expanded', 'false');
         if (restoreFocus) toggle.focus();
     };
 
     const openMenu = () => {
         menu.hidden = false;
+        toolHeader.classList.add('message-tools-open');
         toggle.setAttribute('aria-expanded', 'true');
         menu.querySelector('button')?.focus();
     };
@@ -249,10 +259,7 @@
         const action = button.dataset.messageTool;
         closeMenu();
 
-        if (action === 'example') {
-            fillForm({ text: 'HELLO', key: 3, action: 'enkripsi' });
-            announce('Teks contoh HELLO dengan kunci 3 siap diproses.');
-        } else if (action === 'random') {
+        if (action === 'random') {
             fillForm({ text: makeRandomText(), key: keyField.value || 3 });
             announce('Teks acak siap diproses.');
         } else if (action === 'history') {
