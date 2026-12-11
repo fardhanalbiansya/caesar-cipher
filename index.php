@@ -137,8 +137,7 @@ function e($value) {
                         <div class="tool-card-top">
                             <span class="tool-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 7.5h14M5 12h9M5 16.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                                    <path d="m16 10 3 2-3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5 7.5h14M5 12h14M5 16.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                                 </svg>
                             </span>
                         </div>
