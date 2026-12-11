@@ -135,11 +135,11 @@ function e($value) {
                 <div class="tool-grid caesar-grid">
                     <article class="tool-card caesar-card">
                         <div class="tool-card-top">
-                            <span class="tool-icon" aria-hidden="true">
+                            <button class="tool-icon" id="message-tools-toggle" type="button" aria-label="Buka fitur pesan" aria-expanded="false" aria-controls="message-tools-menu">
                                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M5 7.5h14M5 12h14M5 16.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                                 </svg>
-                            </span>
+                            </button>
                         </div>
 
                         <h3>Pesan Anda</h3>
@@ -662,5 +662,6 @@ function e($value) {
             );
         });
     </script>
+    <script src="assets/js/fitur-pesan.js"></script>
 </body>
 </html>
