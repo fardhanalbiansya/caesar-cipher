@@ -2,7 +2,6 @@
     'use strict';
 
     const toggle = document.getElementById('message-tools-toggle');
-    const toolHeader = toggle?.parentElement;
     const form = document.querySelector('.cipher-form');
     const feedback = document.getElementById('cipher-feedback');
 
@@ -15,36 +14,26 @@
     const historyLimit = 20;
     let sessionHistory = [];
 
-    const menu = document.createElement('div');
+    const menu = document.createElement('dialog');
     menu.id = 'message-tools-menu';
     menu.className = 'message-tools-menu';
-    menu.setAttribute('role', 'group');
     menu.setAttribute('aria-label', 'Fitur pesan');
-    menu.hidden = true;
 
     const actions = [
-        ['history', 'Riwayat', 'assets/bubble-history.png'],
-        ['random', 'Teks Acak', 'assets/bubble-random.png']
+        ['history', 'Riwayat'],
+        ['random', 'Teks Acak']
     ];
 
-    actions.forEach(([action, label, imageSource]) => {
+    actions.forEach(([action, label]) => {
         const button = document.createElement('button');
         button.className = 'message-tool-action';
         button.type = 'button';
         button.dataset.messageTool = action;
-        const image = document.createElement('img');
-        image.className = 'message-tool-art';
-        image.src = imageSource;
-        image.alt = '';
-        image.setAttribute('aria-hidden', 'true');
-        image.draggable = false;
-        const labelText = document.createElement('span');
-        labelText.textContent = label;
-        button.append(image, labelText);
+        button.textContent = label;
         menu.append(button);
     });
 
-    toggle.after(menu);
+    document.body.append(menu);
 
     const liveStatus = document.createElement('span');
     liveStatus.className = 'message-tools-live';
@@ -60,32 +49,41 @@
     };
 
     const closeMenu = (restoreFocus = false) => {
-        menu.hidden = true;
-        toolHeader.classList.remove('message-tools-open');
+        if (menu.open) menu.close();
+        document.body.classList.remove('message-tools-modal-open');
         toggle.setAttribute('aria-expanded', 'false');
         if (restoreFocus) toggle.focus();
     };
 
     const openMenu = () => {
-        menu.hidden = false;
-        toolHeader.classList.add('message-tools-open');
+        menu.showModal();
+        document.body.classList.add('message-tools-modal-open');
         toggle.setAttribute('aria-expanded', 'true');
+        const buttonBounds = toggle.getBoundingClientRect();
+        const menuBounds = menu.getBoundingClientRect();
+        const edgeGap = 16;
+        const left = Math.max(edgeGap, Math.min(buttonBounds.left, window.innerWidth - menuBounds.width - edgeGap));
+        let top = buttonBounds.bottom + 8;
+        if (top + menuBounds.height > window.innerHeight - edgeGap) {
+            top = Math.max(edgeGap, buttonBounds.top - menuBounds.height - 8);
+        }
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
         menu.querySelector('button')?.focus();
     };
 
     toggle.addEventListener('click', () => {
-        if (menu.hidden) openMenu();
+        if (!menu.open) openMenu();
         else closeMenu();
     });
 
-    document.addEventListener('click', (event) => {
-        if (!menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) {
-            closeMenu();
-        }
+    menu.addEventListener('click', (event) => {
+        if (event.target === menu) closeMenu(true);
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !menu.hidden) closeMenu(true);
+    menu.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeMenu(true);
     });
 
     const fillForm = ({ text, key, action }) => {

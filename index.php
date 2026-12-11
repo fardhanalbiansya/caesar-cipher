@@ -40,7 +40,7 @@ function e($value) {
             document.documentElement.dataset.theme = 'light';
         }
     </script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 </head>
 <body id="beranda">
     <div class="site-shell">
@@ -662,6 +662,6 @@ function e($value) {
             );
         });
     </script>
-    <script src="assets/js/fitur-pesan.js"></script>
+    <script src="assets/js/fitur-pesan.js?v=<?= filemtime(__DIR__ . '/assets/js/fitur-pesan.js') ?>"></script>
 </body>
 </html>
