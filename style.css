@@ -848,10 +848,11 @@ body.message-history-open { overflow: hidden; }
 .message-history-footer { display: flex; justify-content: center; margin-top: 15px; }
 .message-history-clear { transform: translateX(6px); padding: 8px 14px; border: 1px solid #f3c7d7; border-radius: 999px; color: #9b3159; background: #fde8ef; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .16s ease, border-color .16s ease, color .16s ease; }
 .message-history-clear:hover { border-color: #edb2c7; color: #782344; background: #f8d2e0; }
-.message-history-confirm { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #efc7c7; border-radius: 8px; background: #fff8f8; }
-.message-history-confirm[hidden] { display: none; }
-.message-history-confirm p { flex: 1 1 220px; margin: 0; color: #532626; font-size: 12px; line-height: 1.5; }
-.message-history-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.message-history-confirm-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; overflow: hidden; border: 1px solid #efc7c7; border-radius: 28px; color: #532626; background: #fff8f8; box-shadow: 0 22px 64px rgba(0, 0, 0, .24); }
+.message-history-confirm-dialog::backdrop { background: rgba(15, 15, 18, .35); }
+.message-history-confirm-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 24px; text-align: center; }
+.message-history-confirm-inner p { margin: 0; font-size: 14px; line-height: 1.6; }
+.message-history-confirm-actions { display: flex; justify-content: center; gap: 10px; }
 .message-history-cancel-clear, .message-history-confirm-clear { min-height: 34px; padding: 0 11px; border: 1px solid #d1d1d1; border-radius: 6px; color: #222; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 .message-history-confirm-clear { border-color: #b42318; color: #fff; background: #b42318; }
 .message-history-cancel-clear:hover { background: #eee; }
@@ -875,8 +876,7 @@ html[data-theme="dark"] .message-history-preview { color: #d5d8df; }
 html[data-theme="dark"] .message-history-preview strong { color: #fff; }
 html[data-theme="dark"] .message-history-use { border-color: #414550; color: #eef0f4; background: #272a32; }
 html[data-theme="dark"] .message-history-use:hover { background: #383b45; }
-html[data-theme="dark"] .message-history-confirm { border-color: #674044; background: #2b2024; }
-html[data-theme="dark"] .message-history-confirm p { color: #f1d1d1; }
+html[data-theme="dark"] .message-history-confirm-dialog { border-color: #674044; color: #f1d1d1; background: #2b2024; }
 html[data-theme="dark"] .message-history-clear { border-color: #744459; color: #ffd5e3; background: #4a2734; }
 html[data-theme="dark"] .message-history-clear:hover { border-color: #966079; color: #ffe7ef; background: #603448; }
 html[data-theme="dark"] .message-history-cancel-clear { border-color: #414550; color: #eef0f4; background: #272a32; }

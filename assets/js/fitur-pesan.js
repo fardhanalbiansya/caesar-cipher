@@ -152,22 +152,28 @@
             <div class="message-history-list" aria-live="polite"></div>
             <div class="message-history-footer">
                 <button class="message-history-clear" type="button">Hapus semua riwayat</button>
-                <div class="message-history-confirm" role="group" aria-labelledby="message-history-confirm-title" hidden>
-                    <p id="message-history-confirm-title">Yakin ingin menghapus semua riwayat? Tindakan ini tidak dapat dibatalkan.</p>
-                    <div class="message-history-confirm-actions">
-                        <button class="message-history-cancel-clear" type="button">Batal</button>
-                        <button class="message-history-confirm-clear" type="button">Ya, hapus</button>
-                    </div>
-                </div>
             </div>
         </div>`;
     document.body.append(historyDialog);
 
+    const clearHistoryDialog = document.createElement('dialog');
+    clearHistoryDialog.className = 'message-history-confirm-dialog';
+    clearHistoryDialog.setAttribute('aria-label', 'Konfirmasi hapus riwayat');
+    clearHistoryDialog.innerHTML = `
+        <div class="message-history-confirm-inner">
+            <p id="message-history-confirm-message">Yakin ingin menghapus semua riwayat? Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="message-history-confirm-actions">
+                <button class="message-history-cancel-clear" type="button">Batal</button>
+                <button class="message-history-confirm-clear" type="button">Ya, hapus</button>
+            </div>
+        </div>`;
+    clearHistoryDialog.setAttribute('aria-describedby', 'message-history-confirm-message');
+    document.body.append(clearHistoryDialog);
+
     const historyList = historyDialog.querySelector('.message-history-list');
     const clearHistoryButton = historyDialog.querySelector('.message-history-clear');
-    const clearHistoryConfirmation = historyDialog.querySelector('.message-history-confirm');
-    const cancelClearHistoryButton = historyDialog.querySelector('.message-history-cancel-clear');
-    const confirmClearHistoryButton = historyDialog.querySelector('.message-history-confirm-clear');
+    const cancelClearHistoryButton = clearHistoryDialog.querySelector('.message-history-cancel-clear');
+    const confirmClearHistoryButton = clearHistoryDialog.querySelector('.message-history-confirm-clear');
 
     const formatTimestamp = (value) => {
         const date = new Date(value);
@@ -182,7 +188,6 @@
         const entries = readHistory();
         historyList.replaceChildren();
         clearHistoryButton.hidden = entries.length === 0;
-        clearHistoryConfirmation.hidden = true;
 
         if (entries.length === 0) {
             const empty = document.createElement('p');
@@ -250,15 +255,12 @@
     });
 
     clearHistoryButton.addEventListener('click', () => {
-        clearHistoryButton.hidden = true;
-        clearHistoryConfirmation.hidden = false;
+        clearHistoryDialog.showModal();
         cancelClearHistoryButton.focus();
     });
 
     cancelClearHistoryButton.addEventListener('click', () => {
-        clearHistoryConfirmation.hidden = true;
-        clearHistoryButton.hidden = false;
-        clearHistoryButton.focus();
+        clearHistoryDialog.close();
     });
 
     confirmClearHistoryButton.addEventListener('click', () => {
@@ -269,8 +271,16 @@
         }
         sessionHistory = [];
         renderHistory();
-        historyDialog.querySelector('.message-history-close').focus();
+        clearHistoryDialog.close();
         announce('Riwayat pesan telah dihapus.');
+    });
+
+    clearHistoryDialog.addEventListener('close', () => {
+        if (readHistory().length > 0) {
+            clearHistoryButton.focus();
+        } else {
+            historyDialog.querySelector('.message-history-close').focus();
+        }
     });
 
     menu.addEventListener('click', (event) => {
