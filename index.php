@@ -45,14 +45,14 @@ function e($value) {
 <body id="beranda">
     <div class="site-shell">
         <header class="site-header">
-            <a class="brand" href="#beranda" aria-label="AdhanCode, beranda">
+            <a class="brand" href="#beranda" aria-label="AdhanLab, beranda">
                 <span class="brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/>
                         <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
                     </svg>
                 </span>
-                <span>Adhan<span class="brand-light">Code</span></span>
+                <span>Adhan<span class="brand-light">Lab</span></span>
             </a>
 
             <nav class="main-nav" aria-label="Navigasi utama">
@@ -219,7 +219,7 @@ function e($value) {
                                     <path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/>
                                 </svg>
                             </span>
-                            <span>Adhan<span class="brand-light">Code</span></span>
+                            <span>Adhan<span class="brand-light">Lab</span></span>
                         </a>
                         <p>Belajar kriptografi klasik lewat pergeseran huruf.</p>
                     </div>
@@ -255,7 +255,7 @@ function e($value) {
 
                 <div class="footer-community">
                     <div class="footer-social-icons">
-                        <a href="https://www.youtube.com/channel/UCKm5lZj29Onp6o4C2piGk5Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube AdhanCode">
+                        <a href="https://www.youtube.com/channel/UCKm5lZj29Onp6o4C2piGk5Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                             <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill-rule="evenodd"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
                         </a>
                         <a href="https://www.linkedin.com/in/fardhanalbiansya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Fardhan Albiansya">
@@ -276,7 +276,7 @@ function e($value) {
                 </div>
 
                 <div class="footer-bottom">
-                    <p>© 2026 AdhanCode · Caesar Cipher</p>
+                    <p>© 2026 AdhanLab · Caesar Cipher</p>
                     <span>Dibuat untuk belajar kriptografi klasik</span>
                     <a href="#beranda" class="back-top">Kembali ke atas</a>
                 </div>
