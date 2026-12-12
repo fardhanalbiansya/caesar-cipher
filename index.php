@@ -643,6 +643,9 @@ function e($value) {
             });
         }
 
+        const keyField = document.getElementById('kunci');
+        keyField?.addEventListener('wheel', () => keyField.blur(), { passive: true });
+
         document.addEventListener('click', (event) => {
             const source = event.target instanceof Element ? event.target : null;
             const control = source?.closest(clickableSelector);
