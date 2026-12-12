@@ -248,8 +248,7 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
 .section-intro { max-width: 350px; margin: 0 0 2px; color: #666; font-size: 14px; line-height: 1.7; }
 
 .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.tool-card { padding: 29px 30px 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 8px 25px rgba(0, 0, 0, .045); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-.tool-card:hover { border-color: #ccc; box-shadow: 0 14px 32px rgba(0, 0, 0, .08); transform: translateY(-2px); }
+.tool-card { padding: 29px 30px 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 8px 25px rgba(0, 0, 0, .045); }
 .tool-card-secondary { background: #fafafa; }
 .tool-card-top { position: relative; display: grid; grid-template-columns: 1fr; justify-items: start; margin-bottom: 19px; }
 .tool-icon { position: relative; z-index: 3; width: 43px; height: 43px; display: grid; place-items: center; padding: 0; border: 1px solid #ddd; border-radius: 12px; color: var(--accent); background: var(--accent-soft); cursor: pointer; transform: translateY(-2px); transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
@@ -697,7 +696,6 @@ html[data-theme="dark"] .result-card {
     background: #1a1c22;
     box-shadow: 0 10px 32px rgba(0, 0, 0, .2);
 }
-html[data-theme="dark"] .tool-card:hover { border-color: #555a65; box-shadow: 0 14px 34px rgba(0, 0, 0, .3); }
 html[data-theme="dark"] .tool-card-secondary { background: #17191f; }
 html[data-theme="dark"] .tool-icon,
 html[data-theme="dark"] .result-symbol {
