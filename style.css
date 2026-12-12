@@ -848,6 +848,15 @@ body.message-history-open { overflow: hidden; }
 .message-history-footer { display: flex; justify-content: flex-end; margin-top: 15px; }
 .message-history-clear { padding: 7px 0 7px 10px; border: 0; color: #666; background: transparent; font-size: 12px; cursor: pointer; }
 .message-history-clear:hover { color: #111; text-decoration: underline; }
+.message-history-confirm { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #efc7c7; border-radius: 8px; background: #fff8f8; }
+.message-history-confirm[hidden] { display: none; }
+.message-history-confirm p { flex: 1 1 220px; margin: 0; color: #532626; font-size: 12px; line-height: 1.5; }
+.message-history-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.message-history-cancel-clear, .message-history-confirm-clear { min-height: 34px; padding: 0 11px; border: 1px solid #d1d1d1; border-radius: 6px; color: #222; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.message-history-confirm-clear { border-color: #b42318; color: #fff; background: #b42318; }
+.message-history-cancel-clear:hover { background: #eee; }
+.message-history-confirm-clear:hover { border-color: #912018; background: #912018; }
+.message-history-cancel-clear:focus-visible, .message-history-confirm-clear:focus-visible { outline: 2px solid #4e70d4; outline-offset: 3px; }
 
 html[data-theme="dark"] .tool-icon:hover,
 html[data-theme="dark"] .tool-icon[aria-expanded="true"] { border-color: #666b77; background: #383b45; }
@@ -867,6 +876,10 @@ html[data-theme="dark"] .message-history-preview { color: #d5d8df; }
 html[data-theme="dark"] .message-history-preview strong { color: #fff; }
 html[data-theme="dark"] .message-history-use { border-color: #414550; color: #eef0f4; background: #272a32; }
 html[data-theme="dark"] .message-history-use:hover { background: #383b45; }
+html[data-theme="dark"] .message-history-confirm { border-color: #674044; background: #2b2024; }
+html[data-theme="dark"] .message-history-confirm p { color: #f1d1d1; }
+html[data-theme="dark"] .message-history-cancel-clear { border-color: #414550; color: #eef0f4; background: #272a32; }
+html[data-theme="dark"] .message-history-cancel-clear:hover { background: #383b45; }
 
 @media (max-width: 600px) {
     .message-history-inner { padding: 20px 16px; }
