@@ -255,6 +255,7 @@
     });
 
     clearHistoryButton.addEventListener('click', () => {
+        historyDialog.classList.add('is-confirming-clear');
         clearHistoryDialog.showModal();
         cancelClearHistoryButton.focus();
     });
@@ -276,6 +277,7 @@
     });
 
     clearHistoryDialog.addEventListener('close', () => {
+        historyDialog.classList.remove('is-confirming-clear');
         if (readHistory().length > 0) {
             clearHistoryButton.focus();
         } else {
