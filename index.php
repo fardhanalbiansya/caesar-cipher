@@ -419,6 +419,16 @@ function e($value) {
             const submitButton = cipherForm.querySelector('.button-submit');
             const submitLabel = submitButton.textContent;
 
+            const scrollToCipherCard = () => {
+                const card = cipherForm.closest('.caesar-card');
+                const target = card?.querySelector('.card-description') || card || cipherForm;
+                scrollToTarget(target);
+            };
+
+            if (cipherFeedback.querySelector('.status-success')) {
+                requestAnimationFrame(scrollToCipherCard);
+            }
+
             const showCipherError = (message) => {
                 const error = document.createElement('div');
                 error.className = 'cipher-feedback status-error';
@@ -428,7 +438,7 @@ function e($value) {
                 animateCipherFeedback(error);
             };
 
-            const animateCipherFeedback = (feedback) => {
+            const animateCipherFeedback = (feedback, { focusCard = false } = {}) => {
                 feedback.animate(
                     [
                         { opacity: 0, transform: 'translateY(12px)' },
@@ -436,6 +446,11 @@ function e($value) {
                     ],
                     { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' }
                 );
+
+                if (focusCard) {
+                    scrollToCipherCard();
+                    return;
+                }
 
                 const bounds = cipherFeedback.getBoundingClientRect();
                 if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
@@ -478,7 +493,7 @@ function e($value) {
 
                         success.append(heading, result, download);
                         cipherFeedback.replaceChildren(success);
-                        animateCipherFeedback(success);
+                        animateCipherFeedback(success, { focusCard: true });
                     }
                 } catch (error) {
                     showCipherError('Terjadi kendala saat memproses pesan. Silakan coba lagi.');

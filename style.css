@@ -456,6 +456,7 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
 .caesar-card .card-description {
     min-height: 0;
     margin-bottom: 25px;
+    scroll-margin-top: 28px;
 }
 
 .hero-image-wrap {
