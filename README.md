@@ -2,8 +2,6 @@
 
 Website ini membantu Anda mencoba enkripsi dan dekripsi pesan menggunakan Caesar Cipher. Masukkan pesan, pilih kunci pergeseran, lalu lihat hasilnya melalui formulir yang mudah digunakan.
 
-Proyek ini dibuat sebagai portofolio website interaktif bertema kriptografi dasar.
-
 ## Tentang Website
 
 Caesar Cipher adalah metode klasik yang mengubah pesan dengan menggeser huruf di dalam alfabet. Website ini ditujukan bagi pelajar, pemula, dan siapa saja yang ingin memahami konsep tersebut melalui praktik langsung.
