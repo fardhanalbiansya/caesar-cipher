@@ -159,11 +159,27 @@ function e($value) {
                                 </div>
 
                                 <div class="cipher-field">
-                                    <label class="field-label" for="aksi">Aksi</label>
-                                    <select class="cipher-control" name="aksi" id="aksi" required>
-                                        <option value="enkripsi" <?= $oldAction === 'enkripsi' ? 'selected' : '' ?>>Enkripsi</option>
-                                        <option value="dekripsi" <?= $oldAction === 'dekripsi' ? 'selected' : '' ?>>Dekripsi</option>
-                                    </select>
+                                    <label class="field-label" id="aksi-label" for="aksi">Aksi</label>
+                                    <div class="action-picker" data-action-picker>
+                                        <select class="cipher-control action-picker-native" name="aksi" id="aksi" aria-labelledby="aksi-label" required>
+                                            <option value="enkripsi" <?= $oldAction === 'enkripsi' ? 'selected' : '' ?>>Enkripsi</option>
+                                            <option value="dekripsi" <?= $oldAction === 'dekripsi' ? 'selected' : '' ?>>Dekripsi</option>
+                                        </select>
+                                        <button class="cipher-control action-picker-trigger" id="aksi-trigger" type="button" role="combobox" aria-labelledby="aksi-label aksi-current" aria-haspopup="listbox" aria-controls="aksi-options" aria-expanded="false" aria-required="true" hidden>
+                                            <span id="aksi-current"></span>
+                                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        </button>
+                                        <div class="action-picker-menu" id="aksi-options" role="listbox" aria-labelledby="aksi-label" hidden>
+                                            <div class="action-picker-option" id="aksi-option-enkripsi" role="option" data-value="enkripsi" aria-selected="<?= $oldAction === 'enkripsi' ? 'true' : 'false' ?>">
+                                                <span><strong>Enkripsi</strong><small>Geser huruf ke depan</small></span>
+                                                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </div>
+                                            <div class="action-picker-option" id="aksi-option-dekripsi" role="option" data-value="dekripsi" aria-selected="<?= $oldAction === 'dekripsi' ? 'true' : 'false' ?>">
+                                                <span><strong>Dekripsi</strong><small>Kembalikan huruf semula</small></span>
+                                                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -679,6 +695,7 @@ function e($value) {
             );
         });
     </script>
+    <script src="assets/js/action-picker.js?v=<?= filemtime(__DIR__ . '/assets/js/action-picker.js') ?>"></script>
     <script src="assets/js/fitur-pesan.js?v=<?= filemtime(__DIR__ . '/assets/js/fitur-pesan.js') ?>"></script>
 </body>
 </html>

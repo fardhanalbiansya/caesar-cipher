@@ -89,7 +89,10 @@
     const fillForm = ({ text, key, action }) => {
         textField.value = text;
         if (key !== undefined) keyField.value = String(key);
-        if (action) actionField.value = action;
+        if (action) {
+            actionField.value = action;
+            actionField.dispatchEvent(new Event('change', { bubbles: true }));
+        }
         textField.dispatchEvent(new Event('input', { bubbles: true }));
         textField.focus();
     };
